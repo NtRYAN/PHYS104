@@ -11,7 +11,7 @@ PLAN={
     ('scale','ratio','16'),('opposition','direction','10–12'),
     ('loop','current resistance','6, 8'),('density','density B','19'),
     ('solenoid','inductance length','16')]}
-import chapters, laws
+import chapters, laws, tutor
 PLAN.update(chapters.PLAN)
 MU=4*math.pi*1e-7
 def fmt(x):
@@ -78,13 +78,19 @@ def make(ch,row,target,g,rng):
         if len(opts)<4:return None
         opts=opts[:4]
         good=opts[0]
+        solution,errors=tutor.worked(ch,kind,target,g,prompt,unit,law,values)
+        reasons={}
+        for x,diagnosis in zip(values[1:],errors):
+            key=(fmt(x)+' '+unit).strip()
+            if key!=good:reasons.setdefault(key,[]).append(diagnosis)
         rng.shuffle(opts)
+        solution['feedback']=[[] if key==good else reasons[key] for key in opts]
         geometry=g+('-force' if kind=='scale' and ch==22 and 'F′' in prompt else '')
         signature=f'{ch}:{kind}:{target}:{geometry}'
         return dict(id=f'sim-{signature}-{rng.getrandbits(48)}',chapter=ch,archetype=kind,
                     unknown=target,geometry=geometry,question_signature=signature,slides=pages,
                     text=prompt.replace('Find ',pick(['Calculate ','Determine ','Find '])).replace('A proton starts from rest',pick(['A proton starts from rest','A stationary proton is released'])).replace('A long solenoid',pick(['A long solenoid','An air-core solenoid'])).replace('Current rises by',pick(['The current increases by','Current rises by'])).replace('Field magnitude at P?',pick(['Field magnitude at P?','How strong is the electric field there?']))+(' Use k = 9 × 10⁹ N·m²/C².' if ch==22 and kind in ('coulomb','field','superposition') else ''),
-                    options=opts,answer=opts.index(good),explanation=f'{law} ⇒ {good} · سلايدات {ch} ص {pages}',
+                    solutionSteps=solution,options=opts,answer=opts.index(good),explanation=f'{law} ⇒ {good} · سلايدات {ch} ص {pages}',
                     diagram='<div class="sim-visual">'+(chapters.draw(ch,kind,geometry,labels) if ch in chapters.PLAN else svg(ch,kind,geometry,sign))+'</div>')
     def numeric(t,u,law,x,*errors):
         return result(t,u,law,[x,*errors])

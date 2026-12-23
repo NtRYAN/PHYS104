@@ -2,7 +2,7 @@
 let worker;
 window.smartSet=async(ch,size)=>{
  const key='phys104.question_signature.v1';
- worker??=new Worker('engine/worker.js?v=11');
+ worker??=new Worker('engine/worker.js?v=12');
  const memory=JSON.parse(localStorage.getItem(key)||'{}');
  const data=await new Promise((resolve,reject)=>{
  const timeout=setTimeout(()=>{worker.terminate();worker=null;reject(Error('تعذّر تحميل بايثون. أعد المحاولة.'))},90000);

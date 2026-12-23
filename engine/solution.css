@@ -1,0 +1,18 @@
+.quiz .explain:has(.tutor){scroll-margin-top:115px;overflow:visible;line-height:1.8}
+.tutor{font-size:16px;color:var(--text);font-weight:400}
+.tutorStep{margin:20px 0;min-width:0}
+.tutorStep h4{display:flex;align-items:center;gap:9px;margin:0 0 9px}
+.tutorStep h4 span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:600 14px Arial;background:#9d8df12c}
+.tutorData{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.tutorData .tutorLine{background:#9d8df112;border:1px solid var(--border);padding:6px 12px;border-radius:11px}
+.tutorLine{overflow-wrap:anywhere;line-height:2;text-align:start}
+.tutorLine[dir=auto]:dir(ltr),.tutorAnswer bdi,.whyWrong bdi{font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}
+.lawCard{border:1px solid #9d8df14d;background:#9d8df110;border-radius:16px;padding:12px 6px;margin-bottom:12px;font-size:clamp(17px,2vw,21px)}
+.tutorMath{overflow-x:auto;overflow-y:hidden;padding:8px 0;scrollbar-width:thin}
+.tutorMath .katex-display{margin:0 auto;width:max-content;padding:5px 8px}
+.tutorMath .katex{font-size:1.21em}
+.whyWrong,.tutorAnswer{padding:13px 16px;border-radius:14px;margin-top:12px}
+.whyWrong{background:#ff907717;border-inline-start:3px solid #ff917b}
+.tutorAnswer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#9d8df11f;font-weight:bold;font-size:19px;margin-bottom:10px}
+.tutor .muted{font-size:14px}
+@media(max-width:520px){.quiz .explain:has(.tutor){padding:12px}.tutor{font-size:15px}.tutorMath .katex{font-size:1.07em}.lawCard .katex{font-size:1.22em}}

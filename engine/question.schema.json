@@ -80,6 +80,66 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 3
+    },
+    "solutionSteps": {
+      "type": "object",
+      "required": [
+        "givens",
+        "conversions",
+        "law",
+        "why",
+        "lines",
+        "feedback"
+      ],
+      "properties": {
+        "givens": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conversions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "equations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "substitution": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "law": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "feedback": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
     }
   }
 }

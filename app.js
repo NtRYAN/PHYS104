@@ -184,15 +184,16 @@ function quiz(state){
  <div class="panel"><div class="row"><span>السؤال ${position+1} من ${questions.length}</span>${sourceQuiz?`<button id="flag" class="chip" aria-pressed="${!!flags[position]}">⚑ ${flags[position]?'محدّد للمراجعة':'حدّد للمراجعة'}</button>`:''}
  ${q.scan?'':`<span class="chapter">CH ${q.chapter} ${!sourceQuiz&&q.tag?'· '+q.tag:''}</span>`}</div>
  ${sourceQuiz?paperCard(q,position):q.image?`<div class="question">${prev?`<details ${q.id.startsWith('past3-')?'open':''}><summary class="muted">عرض السؤال السابق في المصدر</summary><img class="paper" src="${prev.image}" alt="المعطيات السابقة"></details>`:''}<img class="paper" src="${q.image}" alt="سؤال ${position+1} من ${title}"></div>`:`<div class="question" dir="ltr">${q.text}</div>${q.diagram||''}`}
- <div class="answers" dir="ltr">${(q.options||letters.slice(0,4)).map((opt,i)=>`<button aria-label="${letters[i]}" ${q.options?`aria-describedby="option-${i}"`:''} aria-pressed="${choice===i}" data-option="${i}" class="${answered&&graded?(mark(q,i)?'right':i===choice?'wrong':''):''}"><b>${letters[i]}</b>${q.options?`<span id="option-${i}" dir="auto">${opt}</span>`:""}</button>`).join('')}</div>
+ <div class="answers" dir="ltr">${(q.options||letters.slice(0,4)).map((opt,i)=>`<button aria-label="${letters[i]}" ${q.options?`aria-describedby="option-${i}"`:''} aria-pressed="${choice===i}" data-option="${i}" class="${answered&&graded?(mark(q,i)?'right':i===choice?'wrong':''):''}"><b>${letters[i]}</b>${q.options?`<span id="option-${i}" dir="auto">${q.solutionSteps?tutorValue(opt):opt}</span>`:""}</button>`).join('')}</div>
  ${!graded?`<div class="muted">تدريب بدون تصحيح آلي · ${count} من ${questions.length} إجابات محفوظة</div>
- ${answered?`<div class="explain">تم حفظ إجابتك · ${letters[choice]}<p>يمكنك فتح الملف الكامل بعد الإجابة عن جميع الأسئلة.</p></div>`:''}`:answered?`<div class="explain"><strong>${mark(q,choice)?'إجابة صحيحة':'الإجابة الصحيحة '+(accepted[q.id]||[correct(q)]).map(i=>letters[i]).join(' أو ')}</strong><p>${explanation}</p>
+ ${answered?`<div class="explain">تم حفظ إجابتك · ${letters[choice]}<p>يمكنك فتح الملف الكامل بعد الإجابة عن جميع الأسئلة.</p></div>`:''}`:answered?`<div class="explain"><strong>${mark(q,choice)?'إجابة صحيحة':'الإجابة الصحيحة '+(accepted[q.id]||[correct(q)]).map(i=>letters[i]).join(' أو ')}</strong>${q.id.startsWith('sim-')&&q.explanation?solutionView(q,choice):`<p>${explanation}</p>`}
  ${q.solutionPic?`<details class="solution"><summary>خطوات الحل من ملف الاختبار</summary><img src="${q.solutionPic}" alt="خطوات الحل"></details>`:''}
  <div class="tools">${q.scan?'':'<button class="chip" id="tryLab">تجربة الفصل</button>'}${q.url?`<a class="chip" target="_blank" rel="noopener" href="${q.url}">شرح السؤال ↗</a>`:''}${!sourceQuiz&&q.page?link(pdf('sabr'+q.chapter,q.page+(q.solution?1:0)),q.solution?'الحل الأصلي':'صفحة المصدر'):''}</div></div>`:''}
  <div class="row qnav"><button class="chip" id="prev" ${position?'':'disabled'}>${sourceQuiz?'→ السؤال السابق':'السابق'}</button>${sourceQuiz?'<small class="shortcuts muted">A–D للاختيار · ← → للتنقل · F للتحديد</small>':'<button class="chip" id="end">'}${sourceQuiz?'':`إنهاء (${count}/${questions.length})</button>`}<button class="pill primary" id="next">${position+1===questions.length?q.scan?'مراجعة الإجابات':'النتيجة':sourceQuiz?'السؤال التالي ←':'التالي ←'}</button></div>
  </div>${sourceQuiz?`<div class="tools"><button id="end" class="chip">${q.scan?'مراجعة الإجابات':'إنهاء'} (${count}/${questions.length})</button>${answered&&q.scan&&!graded&&q.pic?`<details class="context"><summary class="chip">صورة السؤال قبل التنظيف</summary><img src="${q.scan}" alt="صورة المصدر للمراجعة"></details>`:""}${count===questions.length&&q.scan?`<a class="chip" target="_blank" rel="noopener" href="${q.source}#page=${q.page}">المصدر · ص ${q.page} ↗</a>`:''}${q.context?.length?`<details class="context"><summary class="chip">معطيات الأسئلة السابقة</summary>${[...q.context].reverse().map((src,i)=>paperCard(questionView(questions[position-i-1]),position-i-1)).join("")}</details>`:""}${answered&&q.original?`<a class="chip" href="${q.original}" target="_blank" rel="noopener">صورة السؤال الأصلية ↗</a>`:''}</div>`:''}${renderScratchpadHtml(q.id)}<div class="tools group" dir="ltr">${questions.map((v,i)=>`<button class="counter ${i===position?'current ':''}${flags[i]?'flagged ':''}${answers[i]==null?'':!Number.isInteger(correct(questionView(v)))?'selected':mark(questionView(v),answers[i])?'right':'wrong'}" data-go="${i}">${i+1}</button>`).join('')}</div></section>`;
  bindScratchpad(q.id);
  math();
+ if(answered&&q.solutionSteps){fitTutor();document.fonts.ready.then(fitTutor)}
  if(sourceQuiz)$('#flag').onclick=()=>{flags[position]=!flags[position];persist();quiz(state)};
  if(answered&&!q.scan){
  const demo=document.createElement('div');
@@ -221,7 +222,7 @@ function quiz(state){
  if(answered&&graded)return;
  answers[position]=+b.dataset.option;
  persist();quiz(state);
- $('.explain')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+ $('.explain')?.scrollIntoView({block:q.solutionSteps?'start':'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
  });
  $('#exit').onclick=()=>{persist();location.hash='history'};
  $('#prev').onclick=()=>go(position-1);

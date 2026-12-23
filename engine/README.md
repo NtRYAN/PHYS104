@@ -24,3 +24,9 @@ python engine/test_engine.py
 ## Runtime
 
 Pyodide 0.27.7 is distributed under MPL-2.0. [Source and notices](https://github.com/pyodide/pyodide/tree/0.27.7). [CPython license](https://docs.python.org/3/license.html).
+
+## شرح الإجابات
+
+يولّد tutor.py خطوات الحل من معطيات السؤال، ويتحقق من تطابق التعويض مع الإجابة قبل إرجاع البطاقة. تربط الدالة result في engine.py التشخيص بقيمة الخيار قبل خلط الخيارات، وتجمع الأسباب الممكنة عند تطابق القيم بعد التقريب. ينسّق notation.py المعادلات بصيغة LaTeX ويعرضها solution.js عبر KaTeX بعد الاختيار.
+
+لتشغيل جميع الاختبارات استخدم `python -m unittest discover -s engine`. عند إضافة مسألة حدّث وصف المعطيات بنفس ترتيبها في السؤال، ومعادلة التعويض وقائمة الأخطاء بنفس ترتيب البدائل، وجرّب جميع المجاهيل.
