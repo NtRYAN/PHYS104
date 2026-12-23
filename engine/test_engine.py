@@ -1,5 +1,5 @@
 import unittest
-from engine import generate,PLAN
+from engine import generate,PLAN,quantity
 from xml.etree import ElementTree as ET
 class TestEngine(unittest.TestCase):
     def test_cycles(self):
@@ -11,7 +11,7 @@ class TestEngine(unittest.TestCase):
             for start in range(0,len(batch),len(rows)):
                 block=batch[start:start+len(rows)]
                 for key in ('archetype','unknown'):
-                    self.assertEqual(len(set(q[key] for q in block)),len(block))
+                    self.assertEqual(len(set(quantity(q[key]) for q in block)),len(block))
             for q in batch:
                 self.assertEqual(4,len(set(q['options'])))
                 self.assertIn(q['options'][q['answer']],q['explanation'])

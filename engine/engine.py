@@ -98,7 +98,7 @@ def make(ch,row,target,g,rng):
     if kind=='direction':
         sense=pick(['field','force on a negative test charge'])
         right=((sign=='+')==(sense=='field'))==(g=='right')
-        return result(f'At P to the {g} of a {sign}Q source, which way does the {sense} point?','','F = qE · E points away from +Q',
+        return result(f'At P, {n()} cm to the {g} of a {sign}{n()} nC source, which way does the {sense} point?','','F = qE · E points away from +Q',
                       ['Right' if right else 'Left','Left' if right else 'Right','Up','Down'])
     if kind=='superposition':
         q,r=n(),n()*2
@@ -127,7 +127,11 @@ def make(ch,row,target,g,rng):
     if kind=='opposition':
         rising=pick([True,False])
         to_left=rising==(g=='short')
-        return result('Current to the '+('right' if g=='short' else 'left')+' is '+('increasing' if rising else 'decreasing')+'. Which way does the self-induced emf tend to drive current?','','ε = −L ΔI/Δt',
+        initial=rng.randint(2,40)
+        final=initial+rng.randint(1,10) if rising else rng.randint(1,initial-1)
+        way='right' if g=='short' else 'left'
+        description=pick([f'Current to the {way} changes from {initial} to {final} mA.',f'An inductor carries {initial} mA toward the {way}. A moment later it carries {final} mA in the same direction.'])
+        return result(description+' Which way does the self-induced emf tend to drive current?','','ε = −L ΔI/Δt',
                       ['Left' if to_left else 'Right','Right' if to_left else 'Left','Zero','Depends on L'])
     if kind=='self':
         rate=i/(dt*.001)
@@ -161,6 +165,9 @@ def make(ch,row,target,g,rng):
     if target=='length':return numeric(stem+f'L = {x:.6g} mH. Length?','cm','ℓ = μ₀N²A/L',length,length/N,length*.01,length*1e4)
     return numeric(stem+f'Length {length} cm. Inductance?','mH','L = μ₀N²A/ℓ',x,x/N,x*1e4,x*.001)
 
+def quantity(t):
+    return {'current':'I','inductance':'L','separation':'r'}.get(t,t)
+
 def generate(ch,size,memory=None,seed=None):
     rng=random.Random(seed)
     state={} if memory is None else memory
@@ -180,7 +187,12 @@ def generate(ch,size,memory=None,seed=None):
         def age(sig):return m['history'][::-1].index(sig) if sig in m['history'] else 999
         def prefix(t):return f'{ch}:{kind}:{t}:'
         def recent(t):return next((i for i,s in enumerate(reversed(m['history'])) if s.startswith(prefix(t))),999)
-        t=max(rng.sample(targets.split(),len(targets.split())),key=recent)
+        cycle=m['history'][-len(m['used']):] if m['used'] else []
+        taken={quantity(sig.split(':')[2]) for sig in cycle}
+        local={quantity(q['unknown']) for q in out[len(out)//len(rows)*len(rows):]}
+        available=[v for v in targets.split() if quantity(v) not in taken]
+        candidates=[v for v in available if quantity(v) not in local] or available
+        t=max(rng.sample(candidates,len(candidates)),key=recent)
         g=max(rng.sample(shapes,len(shapes)),key=lambda x:age(prefix(t)+x))
         for attempt in range(100):
             q=make(ch,row,t,g,rng)
