@@ -2669,7 +2669,7 @@ window.startSimulator = function(root, chapter) {
   const current = topics[chapter] ? Number(chapter) : 0;
   root.innerHTML = `<div class="sim-settings" dir="rtl">
     <h2>اصنع محاكيك</h2>
-    <p>الفصل ٢٢ والفصل ٣١ يعملان بمحرك بايثون. تتبدّل الأفكار قبل تكرارها، ويُحفظ تقدّم الدورة على هذا المتصفح.</p>
+    <p>اختر فصلًا أو تدرب على المنهج كاملًا. تتغيّر المسائل والرسومات، ويتذكّر المتصفح الأفكار التي تدربت عليها.</p>
     <label><span class="sim-label">نطاق الأسئلة</span>
     <select aria-label="نطاق الأسئلة"><option value="0">كل الفصول · 22–32</option>
     ${Object.entries(topics).map(([ch,title])=>`<option value="${ch}" ${+ch===current?'selected':''}>${ch} · ${title}</option>`).join('')}</select></label>
@@ -2686,17 +2686,8 @@ window.startSimulator = function(root, chapter) {
     this.disabled = true;
     try {
       const selected = Number(root.querySelector('select').value);
-      const smart = [22,31].includes(selected);
-      if(smart)root.querySelector('[role=status]').textContent='جارٍ تجهيز أسئلة بايثون ورسوماتها…';
-      const make = async () => {
-        if(smart)return window.smartSet(selected,size);
-        const set=practiceSet(selected,size);
-        if(!selected)for(const ch of [22,31]){
-          const indices=set.flatMap((q,i)=>+q.chapter===ch?[i]:[]);
-          if(indices.length)(await window.smartSet(ch,indices.length)).forEach((q,i)=>set[indices[i]]=q);
-        }
-        return set;
-      };
+      root.querySelector('[role=status]').textContent='جارٍ تجهيز أسئلة بايثون ورسوماتها…';
+      const make = () => window.smartSet(selected,size);
       const questions = navigator.locks ? await navigator.locks.request(storageKey,make) : await make();
       if (root.contains(this)) window.runQuiz('محاكاة · ' + (topics[selected] || 'كل الفصول'),questions);
     } catch (e) {

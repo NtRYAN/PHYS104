@@ -11,6 +11,8 @@ PLAN={
     ('scale','ratio','16'),('opposition','direction','10–12'),
     ('loop','current resistance','6, 8'),('density','density B','19'),
     ('solenoid','inductance length','16')]}
+import chapters, laws
+PLAN.update(chapters.PLAN)
 MU=4*math.pi*1e-7
 def fmt(x):
     return f'{x:.4g}' if isinstance(x,(float,int)) else x
@@ -62,11 +64,16 @@ def svg(ch,kind,g,sign):
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" role="img" aria-label="'+kind+' · '+g+'" stroke="#b9a9ff" stroke-width="2">'+a+'</svg>'
 
 def make(ch,row,target,g,rng):
+    labels=[]
     kind,_,pages=row
     pick=rng.choice
     n=lambda:rng.randint(2,19)
     sign=pick(['+','−']) if ch==22 else ('×' if g.endswith('into') else '•')
     def result(prompt,unit,law,values):
+        if ch==23 and kind in ('line','plane','gauss') or ch==25 and kind=='plate':
+            prompt+=' Use ε₀ = 8.85 × 10⁻¹² F/m.'
+        if ch==29 and kind not in ('magflux','attract'):
+            prompt+=' Use μ₀ = 4π × 10⁻⁷ T·m/A.'
         opts=list(dict.fromkeys((fmt(x)+' '+unit).strip() for x in values))
         if len(opts)<4:return None
         opts=opts[:4]
@@ -78,9 +85,10 @@ def make(ch,row,target,g,rng):
                     unknown=target,geometry=geometry,question_signature=signature,slides=pages,
                     text=prompt.replace('Find ',pick(['Calculate ','Determine ','Find '])).replace('A proton starts from rest',pick(['A proton starts from rest','A stationary proton is released'])).replace('A long solenoid',pick(['A long solenoid','An air-core solenoid'])).replace('Current rises by',pick(['The current increases by','Current rises by'])).replace('Field magnitude at P?',pick(['Field magnitude at P?','How strong is the electric field there?']))+(' Use k = 9 × 10⁹ N·m²/C².' if ch==22 and kind in ('coulomb','field','superposition') else ''),
                     options=opts,answer=opts.index(good),explanation=f'{law} ⇒ {good} · سلايدات {ch} ص {pages}',
-                    diagram='<div class="sim-visual">'+svg(ch,kind,geometry,sign)+'</div>')
+                    diagram='<div class="sim-visual">'+(chapters.draw(ch,kind,geometry,labels) if ch in chapters.PLAN else svg(ch,kind,geometry,sign))+'</div>')
     def numeric(t,u,law,x,*errors):
         return result(t,u,law,[x,*errors])
+    if ch in chapters.PLAN:return laws.build(ch,kind,target,g,rng,result,labels)
     if kind=='scale':
         a,b=rng.sample([2,3,4,5],2)
         if pick([True,False]):
@@ -171,6 +179,14 @@ def quantity(t):
 def generate(ch,size,memory=None,seed=None):
     rng=random.Random(seed)
     state={} if memory is None else memory
+    if ch==0:
+        order=[]
+        while len(order)<size:
+            block=rng.sample(sorted(PLAN),len(PLAN))
+            if order and order[-1]==block[0]:block.reverse()
+            order.extend(block)
+        batches={c:iter(generate(c,order[:size].count(c),state,rng.getrandbits(48))['questions']) for c in sorted(set(order[:size]))}
+        return {'questions':[next(batches[c]) for c in order[:size]],'memory':state}
     m=state.setdefault(str(ch),dict(used=[],last='',history=[],recent=[]))
     rows=PLAN[ch]
     out=[]
@@ -184,6 +200,7 @@ def generate(ch,size,memory=None,seed=None):
         if kind=='loop':shapes=[a+'-'+b for a,b in product(('series','parallel','mixed'),('into','out'))]
         if kind=='motion':shapes=['east','west']
         if kind=='direction':shapes=['right','left']
+        if ch in chapters.PLAN:shapes=chapters.variants[ch,kind]
         def age(sig):return m['history'][::-1].index(sig) if sig in m['history'] else 999
         def prefix(t):return f'{ch}:{kind}:{t}:'
         def recent(t):return next((i for i,s in enumerate(reversed(m['history'])) if s.startswith(prefix(t))),999)
