@@ -25,28 +25,39 @@ def svg(ch,kind,g,sign):
     a=''
     if ch==22:
         if kind=='superposition':
-            pts={'line':[(85,79),(315,79)],'triangle':[(95,80),(200,20)],
-                 'square':[(110,25),(290,25),(290,135),(110,135)],
+            pts={'line':[(85,79),(315,79)],'triangle':[(140,80),(200,20)],
+                 'square':[(145,25),(255,25),(255,135),(145,135)],
                  'ring':[(200,20),(290,110),(110,110)]}[g]
             if g=='ring':pts=[(200,20),(252,110),(148,110)]
             for x,y in pts:a+=path(f'M200 80L{x} {y}')+dot(x,y,sign)
             a+=label(200,86,'P')
         elif kind=='motion':
             for y in (30,80,130):a+=path(f'M50 {y}H350 l-10 -6 m10 6 l-10 6')
-            a+=dot(110,80,'+')+label(200,22,'E')
+            if g=='west':a='<g transform="translate(400 0) scale(-1 1)">'+a+'</g>'
+            a+=dot(110 if g=='east' else 290,80,'+')+label(200,22,'E')
         else:
-            left,right=(82,318) if g=='wide' else (126,274)
+            left,right=(82,318) if g.startswith('wide') else (126,274)
+            if g=='left':left,right=right,left
             a=path(f'M{left} 80H{right}')+dot(left,80,sign)+label(200,66,'r')
-            a+=dot(right,80,'+') if kind in ('scale','coulomb') else label(right,74,'P')
+            a+=dot(right,80,'+') if kind=='coulomb' or (kind=='scale' and 'force' in g) else label(right,74,'P')
     else:
         if kind=='loop':
-            a=path('M60 35H165l7 -10 14 20 14 -20 14 20 14 -20 7 10H340V135H60Z')+label(200,18,'R')
-            for x,y in product(range(100,321,40),(72,111)):a+=label(x,y,sign)
+            def resistor(x,y):
+                return path(f'M{x} {y}l6 -7 12 14 12 -14 12 14 6 -7')+label(x+24,y-10,'R')
+            a=path('M60 42V143H340V42')
+            if g.startswith('series'):
+                a+=path('M60 42H115M163 42H237M285 42H340')+resistor(115,42)+resistor(237,42)
+            else:
+                a+=path('M60 42H148V21H176M224 21H252V63H224M176 63H148V42M252 42H340')
+                a+=resistor(176,21)+resistor(176,63)
+                if g.startswith('mixed'):
+                    a=path('M60 42V143H340V42H252V21H224M176 21H148V63H176M224 63H252V42M148 42H128M80 42H60')+resistor(80,42)+resistor(176,21)+resistor(176,63)
+            for x,y in product(range(100,321,40),(94,125)):a+=label(x,y,sign)
         else:
             turns=6 if g=='short' else 10
             x=200-12*turns
             a=path(f'M45 90H{x}'+' q12 -54 24 0'*turns+'H355')+label(200,41,'N')+label(200,125,'ℓ')
-            if kind in ('self','opposition','energy'):a+=label(64,65,'I →')
+            if kind in ('self','opposition','energy'):a+=label(64 if g=='short' else 335,65,'I →' if g=='short' else '← I')
             if kind=='density':a+=label(200,82,'B →')
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" role="img" aria-label="'+kind+' · '+g+'" stroke="#b9a9ff" stroke-width="2">'+a+'</svg>'
 
@@ -54,23 +65,29 @@ def make(ch,row,target,g,rng):
     kind,_,pages=row
     pick=rng.choice
     n=lambda:rng.randint(2,19)
-    sign=pick(['+','−']) if ch==22 else ('×' if g=='into' else '•')
+    sign=pick(['+','−']) if ch==22 else ('×' if g.endswith('into') else '•')
     def result(prompt,unit,law,values):
         opts=list(dict.fromkeys((fmt(x)+' '+unit).strip() for x in values))
         if len(opts)<4:return None
         opts=opts[:4]
         good=opts[0]
         rng.shuffle(opts)
-        signature=f'{ch}:{kind}:{target}:{g}'
+        geometry=g+('-force' if kind=='scale' and ch==22 and 'F′' in prompt else '')
+        signature=f'{ch}:{kind}:{target}:{geometry}'
         return dict(id=f'sim-{signature}-{rng.getrandbits(48)}',chapter=ch,archetype=kind,
-                    unknown=target,geometry=g,question_signature=signature,slides=pages,
-                    text=pick(['','Find the requested quantity. ','Use the given conditions. '])+prompt,
+                    unknown=target,geometry=geometry,question_signature=signature,slides=pages,
+                    text=prompt.replace('Find ',pick(['Calculate ','Determine ','Find '])).replace('A proton starts from rest',pick(['A proton starts from rest','A stationary proton is released'])).replace('A long solenoid',pick(['A long solenoid','An air-core solenoid'])).replace('Current rises by',pick(['The current increases by','Current rises by'])).replace('Field magnitude at P?',pick(['Field magnitude at P?','How strong is the electric field there?']))+(' Use k = 9 × 10⁹ N·m²/C².' if ch==22 and kind in ('coulomb','field','superposition') else ''),
                     options=opts,answer=opts.index(good),explanation=f'{law} ⇒ {good} · سلايدات {ch} ص {pages}',
-                    diagram='<div class="sim-visual">'+svg(ch,kind,g,sign)+'</div>')
+                    diagram='<div class="sim-visual">'+svg(ch,kind,geometry,sign)+'</div>')
     def numeric(t,u,law,x,*errors):
         return result(t,u,law,[x,*errors])
     if kind=='scale':
         a,b=rng.sample([2,3,4,5],2)
+        if pick([True,False]):
+            factor=pick([.5,1.25,1.5,2])
+            prompt=('A source charge' if ch==22 else 'The number of turns of a long solenoid')+f' changes to {factor*100:g}% of its initial value. All other parameters stay fixed. Find the percentage change in '+('field magnitude at P.' if ch==22 else 'inductance.')
+            exponent=1 if ch==22 else 2
+            return numeric(prompt,'%','E ∝ |Q|' if ch==22 else 'L ∝ N²',100*(factor**exponent-1),100*factor**exponent,100*(1-factor**exponent),100*(factor**(3-exponent)-1),100/factor)
         if ch==22:
             t=f'One charge is multiplied by {a} and the separation is divided by {b}. Find F′/F.'
             law='F ∝ q/r²'
@@ -80,8 +97,8 @@ def make(ch,row,target,g,rng):
         return numeric(t,'',law,a*b*b,a*b,a/b**2,b*b/a,a*a*b)
     if kind=='direction':
         sense=pick(['field','force on a negative test charge'])
-        right=(sign=='+')==(sense=='field')
-        return result(f'At P to the right of a {sign}Q source, which way does the {sense} point?','','F = qE · E points away from +Q',
+        right=((sign=='+')==(sense=='field'))==(g=='right')
+        return result(f'At P to the {g} of a {sign}Q source, which way does the {sense} point?','','F = qE · E points away from +Q',
                       ['Right' if right else 'Left','Left' if right else 'Right','Up','Down'])
     if kind=='superposition':
         q,r=n(),n()*2
@@ -109,8 +126,9 @@ def make(ch,row,target,g,rng):
     L,i,dt=n()*10,n()/10,n()*5
     if kind=='opposition':
         rising=pick([True,False])
-        return result('Current to the right is '+('increasing' if rising else 'decreasing')+'. Which way does the self-induced emf tend to drive current?','','ε = −L ΔI/Δt',
-                      ['Left' if rising else 'Right','Right' if rising else 'Left','Zero','Depends on L'])
+        to_left=rising==(g=='short')
+        return result('Current to the '+('right' if g=='short' else 'left')+' is '+('increasing' if rising else 'decreasing')+'. Which way does the self-induced emf tend to drive current?','','ε = −L ΔI/Δt',
+                      ['Left' if to_left else 'Right','Right' if to_left else 'Left','Zero','Depends on L'])
     if kind=='self':
         rate=i/(dt*.001)
         v=L*.001*rate
@@ -125,8 +143,13 @@ def make(ch,row,target,g,rng):
         area,b,R=n()*10,n(),n()
         v=area*1e-4*b/dt
         stem=f'A single loop of area {area} cm² has perpendicular B ({"into" if sign=="×" else "out of"} the page) increasing by {b} mT in {dt} ms. Neglect self-inductance. '
-        if target=='resistance':return numeric(stem+f'Current is {v/R*1000:.6g} mA. Find resistance.','Ω','R = A|ΔB|/(IΔt)',R,R*.001,R*1e4,R/dt)
-        return numeric(stem+f'R = {R} Ω. Induced current magnitude?','mA','I = A|ΔB|/(RΔt)',v/R*1000,v*1000,v/R,v/R*1e7)
+        topology=g.split('-')[0]
+        factor={'series':2,'parallel':.5,'mixed':1.5}[topology]
+        stem+={'series':'Two equal resistors in series. ','parallel':'Two equal resistors in parallel. ','mixed':'One resistor in series with two in parallel, all equal. '}[topology]
+        stem+='Flux links only the main loop. '
+        mA=v*1000/(factor*R)
+        if target=='resistance':return numeric(stem+f'Total current is {mA:.6g} mA. Find each resistance.','Ω',f'R_eq = {factor}R = A|ΔB|/(IΔt)',R,R*factor,R*1e4,R*.001)
+        return numeric(stem+f'R = {R} Ω each. Total induced current magnitude?','mA',f'I = A|ΔB|/(R_eq Δt), R_eq = {factor}R',mA,mA*factor,mA*.001,mA*1e4)
     if kind=='density':
         b=n()*5
         u=(b*.001)**2/(2*MU)
@@ -146,11 +169,14 @@ def generate(ch,size,memory=None,seed=None):
     out=[]
     for _ in range(size):
         if len(m['used'])==len(rows):m['used']=[]
-        row=rng.choice([v for v in rows if v[0] not in m['used'] and v[0]!=m['last']])
+        eligible=[v for v in rows if v[0] not in m['used'] and v[0]!=m['last']]
+        seen={q['archetype'] for q in out[len(out)//len(rows)*len(rows):]}
+        row=rng.choice([v for v in eligible if v[0] not in seen] or eligible)
         kind,targets,_=row
         shapes=['line','triangle','square','ring'] if kind=='superposition' else (['wide','compact'] if ch==22 else ['short','long'])
-        if kind=='loop':shapes=['into','out']
-        if kind=='motion':shapes=['uniform']
+        if kind=='loop':shapes=[a+'-'+b for a,b in product(('series','parallel','mixed'),('into','out'))]
+        if kind=='motion':shapes=['east','west']
+        if kind=='direction':shapes=['right','left']
         def age(sig):return m['history'][::-1].index(sig) if sig in m['history'] else 999
         def prefix(t):return f'{ch}:{kind}:{t}:'
         def recent(t):return next((i for i,s in enumerate(reversed(m['history'])) if s.startswith(prefix(t))),999)
