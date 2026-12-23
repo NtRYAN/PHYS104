@@ -1,0 +1,40 @@
+#circuit{max-width:1180px;margin:auto}
+#circuit .rig{display:grid;grid-template-columns:1.9fr 1fr;gap:16px;margin-top:20px}
+#circuit .panel{min-width:0;margin-bottom:16px}
+#circuit .bench{position:relative;aspect-ratio:16/9;margin:10px 0;background:radial-gradient(ellipse,#9887ed29,transparent 72%)}
+.bench img,.bench canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.bench .burn,.bench .hot{opacity:0}
+#circuit .meter canvas{background:#090912;border-radius:14px;width:100%;margin-top:15px}
+#circuit .meter{background:#13131de8;color:white;direction:rtl}
+#circuit .legend{font-size:13px;color:#c8b9ff}
+#circuit .legend span+span{color:#f2ff00}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;margin-top:22px;color:#c4c1cf;font-size:13px}
+.meters b{display:block;text-align:right;color:#fff;font:600 clamp(15px,1.58vw,24px)/1.7 Consolas,monospace}
+#circuit input{flex:1;min-width:100px;accent-color:#9d8df1}
+#circuit .controls .row{flex-wrap:wrap}
+#circuit p{margin-top:14px;line-height:1.9}
+#circuit summary{cursor:pointer}
+#circuit .jumps{margin-top:16px}
+#circuit .chip{font-size:14px}
+#circuit select option{background:var(--bg);color:var(--text)}
+#circuit .parts .chip{padding:6px 12px}
+.rlcEntry{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0}
+.rlcEntry img{width:min(32%,220px)}
+@media(max-width:870px){#circuit .rig{grid-template-columns:1fr}.meters{grid-template-columns:repeat(3,1fr)}#circuit .rig{gap:0}#circuit .meter canvas{max-height:132px}#circuit .controls{position:relative}#circuit .chip{font-size:12px;padding:8px}#circuit .panel{padding:14px}#circuit input{order:4;flex-basis:100%}}
+@media(max-width:450px){.meters{grid-template-columns:repeat(2,1fr)}}
+
+#circuit .sourceSettings:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:16px 0}
+.sourceSettings label{flex:1;min-width:200px}.sourceSettings output{float:left;font-family:monospace}.sourceSettings input{display:block;width:100%;margin-top:10px}
+#circuit .panel:has(>summary) .chip{margin-top:16px}
+
+.bench.schematic img,.bench.schematic canvas{visibility:hidden}
+.bench.schematic svg{position:absolute;inset:0;width:100%;height:100%;background:#0c0c17;border-radius:18px}
+#circuit #toggleDiagram{margin-bottom:10px}
+#circuit video{width:100%;border-radius:16px;margin-top:18px}
+@media(max-width:870px){
+#circuit .rig{display:contents}
+#circuit{display:flex;flex-direction:column}
+#circuit .model{margin-top:16px}
+#circuit .meter{order:2}
+#circuit details{order:3}
+}
