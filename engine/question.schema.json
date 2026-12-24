@@ -65,7 +65,7 @@
     },
     "question_signature": {
       "type": "string",
-      "pattern": "^(22|31):[^:]+:[^:]+:[^:]+$"
+      "pattern": "^(2[2-9]|3[0-2]):[^:]+:[^:]+:[^:]+$"
     },
     "options": {
       "type": "array",
@@ -140,6 +140,12 @@
           }
         }
       }
+    },
+    "category": {
+      "enum": [
+        "numerical",
+        "conceptual"
+      ]
     }
   }
 }

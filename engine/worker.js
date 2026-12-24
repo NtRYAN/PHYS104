@@ -1,14 +1,13 @@
 importScripts('runtime/pyodide.js');
-const ready = Promise.all([loadPyodide({indexURL:new URL('runtime/',location.href).href}),
- ...['engine','chapters','laws','tutor','notation'].map(name=>fetch(name+'.py?v=12').then(r=>{
+const modules=['engine','chapters','laws','tutor','notation','numerical','conceptual','adaptive'];
+const ready=Promise.all([loadPyodide({indexURL:new URL('runtime/',location.href).href}),
+ ...modules.map(name=>fetch(name+'.py?v=14').then(r=>{
  if(!r.ok)throw Error(name+' unavailable');
  return r.text();
- }))]).then(([py,src,chapters,laws,tutor,notation])=>{
- py.FS.writeFile('chapters.py',chapters);
- py.FS.writeFile('laws.py',laws);
- py.FS.writeFile('tutor.py',tutor);
- py.FS.writeFile('notation.py',notation);
- py.runPython(src.split("if __name__")[0]);return py;
+ }))]).then(([py,...sources])=>{
+ modules.forEach((name,i)=>py.FS.writeFile(name+'.py',sources[i]));
+ py.runPython('from adaptive import generate; import json');
+ return py;
 });
 onmessage=async ({data})=>{
  try {

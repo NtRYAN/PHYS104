@@ -2673,10 +2673,23 @@ window.startSimulator = function(root, chapter) {
     <label><span class="sim-label">نطاق الأسئلة</span>
     <select aria-label="نطاق الأسئلة"><option value="0">كل الفصول · 22–32</option>
     ${Object.entries(topics).map(([ch,title])=>`<option value="${ch}" ${+ch===current?'selected':''}>${ch} · ${title}</option>`).join('')}</select></label>
+    <fieldset class="modePicker"><legend>نوع التدريب</legend>
+    <button type="button" data-mode="balanced" aria-pressed="true">متوازن</button>
+    <button type="button" data-mode="conceptual" aria-pressed="false">مفاهيمي</button>
+    <button type="button" data-mode="numerical" aria-pressed="false">حسابي</button></fieldset>
+    <p id="modeHelp">نفس توزيع الفصول. تتقدّم الأفكار التي أخطأت فيها عند بدء دورة جديدة.</p>
     <fieldset><legend>عدد الأسئلة</legend>${[5,10,15,20,30].map(n=>`<button type="button" data-total="${n}" aria-pressed="${n===size}">${n}</button>`).join('')}</fieldset>
     <button type="button" class="sim-start">ابدأ المحاكاة ←</button>
     <p role="status"></p>
   </div>`;
+  let mode='balanced';
+  const modes=root.querySelectorAll('[data-mode]');
+  const initial=root.querySelector('#modeHelp').textContent;
+  modes.forEach(btn=>btn.onclick=()=>{
+    mode=btn.dataset.mode;
+    modes.forEach(el=>el.setAttribute('aria-pressed',String(btn===el)));
+    root.querySelector('#modeHelp').textContent=mode==='balanced'?initial:mode==='conceptual'?'رتّب الحالات، واقرأ الرسم، واختبر التناسب والاتجاه والحالات الحدّية.':'مسائل مباشرة وعكسية ومسائل تجمع قانونين، مع التعويض وتحويل الوحدات.';
+  });
   const buttons = root.querySelectorAll('[data-total]');
   for (const button of buttons) button.onclick = () => {
     size = Number(button.dataset.total);
@@ -2687,7 +2700,7 @@ window.startSimulator = function(root, chapter) {
     try {
       const selected = Number(root.querySelector('select').value);
       root.querySelector('[role=status]').textContent='جارٍ تجهيز أسئلة بايثون ورسوماتها…';
-      const make = () => window.smartSet(selected,size);
+      const make = () => window.smartSet(selected,size,mode);
       const questions = navigator.locks ? await navigator.locks.request(storageKey,make) : await make();
       if (root.contains(this)) window.runQuiz('محاكاة · ' + (topics[selected] || 'كل الفصول'),questions);
     } catch (e) {
