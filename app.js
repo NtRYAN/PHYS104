@@ -120,11 +120,12 @@ function exams(group='mid1'){
  $('.field').oninput=render;render();
 }
 function slides(){
- root.innerHTML=heading('سلايدات د. عبدالعزيز القاسم')+`<div class="row"><span class="muted">شروحات The Organic Chemistry Tutor حسب موضوع كل فصل</span>${link('pdf/plan.pdf','خطة 4472 ↗')}</div><div class="grid group">${names.map((name,i)=>{
+ root.innerHTML=heading('سلايدات د. عبدالعزيز القاسم')+`<div class="teacherTop"><span class="muted" aria-live="polite">شروحات <bdi>${lectures.name}</bdi> حسب موضوع كل فصل</span><div class="teacherButtons">${lectures.picker()}${link('pdf/plan.pdf','خطة 4472 ↗')}</div></div><div class="grid group">${names.map((name,i)=>{
  const ch=i+22;
  return `<section class="panel chapter-card"><div class="row"><span class="chapter">CH ${ch}</span>${link('#lab/'+ch,icon('lab')+' تجربة')}</div><h3>${name}</h3><p class="muted">الأقسام المطلوبة <bdi>${sections[i]}</bdi></p>
  <div class="tools">${link(pdf('slides'+ch),'عرض السلايدات','chip primary')}${link('#sim/'+ch,'تدرّب')}</div>
- ${videos[ch].map(v=>`<div class="video-row"><a target="_blank" rel="noopener" class="clip" href="${v.url}">${icon('play')}${v.title}</a>${v.page?link(pdf('slides'+ch,v.page),'ص '+v.page,'jump'):'<small class="muted">إثرائي</small>'}</div>`).join('')}</section>`}).join('')}</div>`;
+ ${lectures.rows(ch,v=>`<div class="video-row"><a target="_blank" rel="noopener" class="clip" href="${v.url}">${icon('play')}${v.title}</a>${v.page?link(pdf('slides'+ch,v.page),'ص '+v.page,'jump'):'<small class="muted">إثرائي</small>'}</div>`)}</section>`}).join('')}</div>`;
+ lectures.bind(root,slides);
 }
 function bank(){
  root.innerHTML=heading('بنك سبر')+`<div class="row"><span class="muted">أسئلة النصفي الأول والنهائي المتاحة في سبر للفصول 22–25</span>${link(pdf('review0'),'المراجعة التمهيدية')}</div>

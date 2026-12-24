@@ -139,10 +139,10 @@
     if(!item){root.textContent='الملف غير متاح';return;}
     const isExam=!!examLabels[item.group];
     const chapter=Number(item.file.match(/slides(\d+)/)?.[1]);
-    const videos=window.videos?.[chapter]||[];
+    const hasLectures=!!window.videos?.[chapter];
     const years=window.years?.[item.file]||[];
     const title=(examLabels[item.group]||'')+' '+item.name;
-    const showSide=isExam||videos.length;
+    const showSide=isExam||hasLectures;
     let total=item.pages, zoom=1,revision=0,task,loading,pdf,activeYear,stopSheet,resizeTimer,disposed=false;
     const limit=n=>Math.max(1,Math.min(total,Math.round(Number(n))||1));
     page=limit(page);
@@ -172,11 +172,15 @@
     const view=root.querySelector('.r104');
     const find=s=>view.querySelector(s);
     const stage=find('.r-stage'), side=find('.r-side'), status=find('.r-status');
-    if(videos.length){
-      side.innerHTML='<h3>شرح الفصل '+chapter+'</h3><small dir="ltr">The Organic Chemistry Tutor</small>'+
-        videos.map(v=>`<div class="video-row"><a class="r-video" href="${escape(v.url)}" target="_blank" rel="noopener"><span>▶</span>${escape(v.title)}</a>${v.page?`<button class="jump" data-slide="${v.page}">ص ${v.page}</button>`:'<small>إثرائي</small>'}</div>`).join('');
+    if(hasLectures){
+     function updateLessons(){
+      side.innerHTML='<h3>شرح الفصل '+chapter+'</h3><small dir="auto">'+lectures.name+'</small>'+lectures.picker()+
+        lectures.rows(chapter,v=>`<div class="video-row"><a class="r-video" href="${escape(v.url)}" target="_blank" rel="noopener"><span>▶</span>${escape(v.title)}</a>${v.page?`<button class="jump" data-slide="${v.page}">ص ${v.page}</button>`:'<small>إثرائي</small>'}</div>`);
+      side.querySelectorAll('[data-slide]').forEach(btn=>btn.onclick=()=>go(+btn.dataset.slide));
+      lectures.bind(side,updateLessons);
+     }
+     updateLessons();
     }
-    view.querySelectorAll('[data-slide]').forEach(btn=>btn.onclick=()=>go(+btn.dataset.slide));
     function controls(){
       find('.r-prev').disabled=page<=1;
       find('.r-next').disabled=page>=total;

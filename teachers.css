@@ -1,0 +1,12 @@
+.teacherTop,.teacherButtons{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.teacherTop{justify-content:space-between}
+.teacherTop bdi,.moreClips summary{color:var(--cyan)}
+.teacherPicker.chip{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-color:#9d8df18c;background:linear-gradient(120deg,#9d8df12c,#9d8df10d),var(--surface);color:var(--text);cursor:pointer}
+.teacherPicker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.teacherPicker span{font-size:17px;line-height:1;color:var(--cyan)}
+.teacherPicker:focus-within{outline:2px solid var(--cyan);outline-offset:3px}
+.moreClips summary{cursor:pointer;padding:12px 0;font-size:14px}
+.r-side .teacherPicker.chip{color:#fff;margin:10px 0;background:#28233c}
+.r-side .moreClips summary{color:#c3b6ff}
+.teacherButtons .chip{white-space:nowrap}
+@media(max-width:560px){.teacherButtons{width:100%;justify-content:space-between}.teacherTop{font-size:14px}}
