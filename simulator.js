@@ -2682,6 +2682,16 @@ window.startSimulator = function(root, chapter) {
     <button type="button" class="sim-start">ابدأ المحاكاة ←</button>
     <p role="status"></p>
   </div>`;
+  const scope=root.querySelector('select');
+  const practice=document.createElement('button');
+  practice.type='button';
+  practice.className='pill';
+  practice.textContent='تدريب تنبؤي · سؤال بسؤال';
+  const syncPractice=()=>{practice.hidden=!['22','23','24','25','26','27','28','29','30','31','32'].includes(scope.value)};
+  scope.addEventListener('change',syncPractice);
+  scope.parentElement.after(practice);
+  syncPractice();
+  practice.onclick=()=>window.predictPractice(root,Number(scope.value));
   let mode='balanced';
   const modes=root.querySelectorAll('[data-mode]');
   const initial=root.querySelector('#modeHelp').textContent;

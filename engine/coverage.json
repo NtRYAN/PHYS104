@@ -1,0 +1,3123 @@
+{
+  "22": {
+    "charge": {
+      "22.transfer": {
+        "pages": "4–12",
+        "group": "charge",
+        "setup": "identical initially neutral samples each gain n electrons",
+        "target": "total charge magnitude",
+        "axes": {
+          "samples": 1,
+          "n": 1
+        },
+        "law": "|Q|=Mne",
+        "why": "كل إلكترون يضيف مقدار شحنة أولية، ونجمع شحنات العينات.",
+        "vector": "electron",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "force": {
+      "22.coulomb": {
+        "pages": "7–14",
+        "group": "force",
+        "setup": "two point charges separated by r",
+        "target": "force magnitude",
+        "axes": {
+          "|Q|": 1,
+          "r": -2
+        },
+        "law": "F=k|qQ|/r^2",
+        "why": "تؤثر المسافة بمربعها في المقام.",
+        "vector": "pair",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "22.sum": {
+        "pages": "15–19",
+        "group": "force",
+        "setup": "two equal positive sources Q at distance r on opposite sides of a fixed bisector at ±30°",
+        "target": "net force on a fixed test charge",
+        "axes": {
+          "Q": 1,
+          "r": -2
+        },
+        "law": "F=2k|qQ|\\cos(30^\\circ)/r^2",
+        "why": "المركبتان العرضيتان تتلاشيان وتجمع المركبتان المحوريتان.",
+        "vector": "pair",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "22.balance": {
+        "pages": "20–22",
+        "group": "force",
+        "setup": "like charges Q and q with a zero-field point between them, distances rQ and rq measured from that point",
+        "target": "squared ratio (rQ/rq)²",
+        "axes": {
+          "Q": 1,
+          "q": -1
+        },
+        "law": "(r_Q/r_q)^2=|Q|/|q|",
+        "why": "يتساوى مقدارا المجالين عند نقطة التعادل ويتعاكسان.",
+        "vector": "null",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "22.suspend": {
+        "pages": "23–26",
+        "group": "force",
+        "setup": "a suspended ball in equilibrium under horizontal electric force F and weight mg",
+        "target": "tan of angle from vertical",
+        "axes": {
+          "F": 1,
+          "m": -1
+        },
+        "law": "\\tan\\theta=F/(mg)",
+        "why": "نقسم اتزان المركبة الأفقية على اتزان الرأسية.",
+        "vector": "field",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "field": {
+      "22.test": {
+        "pages": "28–29",
+        "group": "field",
+        "setup": "a test charge q in uniform field E",
+        "target": "electric force magnitude",
+        "axes": {
+          "|q|": 1,
+          "E": 1
+        },
+        "law": "F=|q|E",
+        "why": "تتغير القوة مع الشحنة والمجال معًا.",
+        "vector": "field",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "22.point": {
+        "pages": "28–29",
+        "group": "field",
+        "setup": "an isolated point source Q at distance r",
+        "target": "field strength",
+        "axes": {
+          "|Q|": 1,
+          "r": -2
+        },
+        "law": "E=k|Q|/r^2",
+        "why": "المجال يعتمد على شحنة المصدر والمسافة فقط.",
+        "vector": "source",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "22.drop": {
+        "pages": "30–37",
+        "group": "field",
+        "setup": "a charged drop held motionless by a vertical electric field",
+        "target": "required field strength",
+        "axes": {
+          "m": 1,
+          "|q|": -1
+        },
+        "law": "E=mg/|q|",
+        "why": "تعادل القوة الكهربائية الوزن.",
+        "vector": "drop",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "22.lines": {
+        "pages": "38–43",
+        "group": "field",
+        "setup": "a field-line map with the same drawing scale, N lines crossing a perpendicular area A uniformly",
+        "target": "field strength",
+        "axes": {
+          "N": 1,
+          "A": -1
+        },
+        "law": "E\\propto N/A",
+        "why": "كثافة الخطوط العمودية تبيّن شدة المجال.",
+        "vector": "source",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "22.density": {
+        "pages": "38–43",
+        "group": "field",
+        "setup": "N radial field lines on a sphere of radius r centered on a point charge",
+        "target": "line density",
+        "axes": {
+          "N": 1,
+          "r": -2
+        },
+        "law": "\\rho=N/(4\\pi r^2)",
+        "why": "تتوزع الخطوط على سطح كرة تتناسب مساحتها مع مربع نصف القطر.",
+        "vector": "source",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "motion": {
+      "22.accel": {
+        "pages": "45–46",
+        "group": "motion",
+        "setup": "a free particle of fixed charge in uniform E",
+        "target": "acceleration magnitude",
+        "axes": {
+          "E": 1,
+          "m": -1
+        },
+        "law": "a=|q|E/m",
+        "why": "نقسم القوة الكهربائية على الكتلة.",
+        "vector": "field",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "22.speed": {
+        "pages": "47–50",
+        "group": "motion",
+        "setup": "a fixed particle accelerating from rest along the force over distance d",
+        "target": "squared speed",
+        "axes": {
+          "E": 1,
+          "d": 1
+        },
+        "law": "v^2=2|q|Ed/m",
+        "why": "الشغل يتحول إلى طاقة حركية تتناسب مع مربع السرعة.",
+        "vector": "field",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "22.bend": {
+        "pages": "51–54",
+        "group": "motion",
+        "setup": "a particle entering perpendicular to a uniform field at speed u across plates of length L",
+        "target": "transverse displacement magnitude",
+        "axes": {
+          "L": 2,
+          "u": -2
+        },
+        "law": "|y|=|q|EL^2/(2mu^2)",
+        "why": "زمن العبور يساوي الطول على السرعة والانحراف يتناسب مع مربعه.",
+        "vector": "field",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    }
+  },
+  "30": {
+    "induction": {
+      "30.flux": {
+        "pages": "9–12",
+        "group": "induction",
+        "setup": "a uniform B normal to a loop of area A",
+        "target": "flux magnitude",
+        "axes": {
+          "B": 1,
+          "A": 1
+        },
+        "law": "|\\Phi|=BA",
+        "why": "يمر المجال عموديًا خلال المساحة كلها.",
+        "vector": "normal",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "30.tilt": {
+        "pages": "12",
+        "group": "induction",
+        "setup": "a loop of fixed area with acute angle θ between its normal and B",
+        "target": "flux magnitude",
+        "axes": {
+          "B": 1,
+          "cos θ": 1
+        },
+        "law": "|\\Phi|=BA\\cos\\theta",
+        "why": "تقاس الزاوية من العمود على سطح الحلقة.",
+        "vector": "normal",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "30.faraday": {
+        "pages": "9–11",
+        "group": "induction",
+        "setup": "N turns with fixed nonzero flux change per turn in time T",
+        "target": "average emf magnitude",
+        "axes": {
+          "N": 1,
+          "T": -1
+        },
+        "law": "|\\bar{\\varepsilon}|=N|\\Delta\\Phi|/T",
+        "why": "نحسب تغير الفيض لكل لفة في وحدة الزمن ثم نضرب في عدد اللفات.",
+        "vector": "loop",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "30.lenz": {
+        "pages": "9–12",
+        "group": "induction",
+        "setup": "a closed resistive loop with normal field change D in fixed time and area A",
+        "target": "induced current magnitude",
+        "axes": {
+          "D": 1,
+          "A": 1
+        },
+        "law": "|I|=A|\\Delta B|/(RT)",
+        "why": "المقدار يتبع تغير الفيض والاتجاه يعارض التغير.",
+        "vector": "loop",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "30.square": {
+        "pages": "14–16",
+        "group": "induction",
+        "setup": "a square coil of side d in a normal field ramp of rate s",
+        "target": "emf magnitude",
+        "axes": {
+          "d": 2,
+          "s": 1
+        },
+        "law": "|\\varepsilon|=Nd^2s",
+        "why": "مساحة المربع هي مربع الضلع.",
+        "vector": "loop",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "30.decay": {
+        "pages": "17–18",
+        "group": "induction",
+        "setup": "a square coil of side d in a normal field B₀ exp(−at), at fixed time and decay rate",
+        "target": "emf magnitude",
+        "axes": {
+          "B₀": 1,
+          "d": 2
+        },
+        "law": "|\\varepsilon|=Nad^2B_0 e^{-at}",
+        "why": "مقدار مشتقة المجال المتناقص يساوي ثابت الاضمحلال في المجال اللحظي.",
+        "vector": "decay",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "30.breaker": {
+        "pages": "11–13, 23",
+        "group": "induction",
+        "setup": "a safety breaker with fixed trip threshold and sensing coil resistance R during a uniform flux ramp of magnitude s per turn",
+        "target": "ratio of sensing current to trip threshold before opening",
+        "axes": {
+          "s": 1,
+          "R": -1
+        },
+        "law": "I/I_{\\rm trip}=Ns/(RI_{\\rm trip})",
+        "why": "يفتح القاطع عندما تتجاوز النسبة الواحد. نحسب تيار التحسس قبل الفتح من معدل تغيّر الفيض والمقاومة.",
+        "vector": "loop",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "rod": {
+      "30.separation": {
+        "pages": "20–21",
+        "group": "rod",
+        "setup": "a conducting rod moving perpendicular to B and its length at speed v",
+        "target": "equilibrium internal field strength",
+        "axes": {
+          "v": 1,
+          "B": 1
+        },
+        "law": "E=vB",
+        "why": "عند الاتزان تتعاكس القوتان الكهربائية والمغناطيسية.",
+        "vector": "internal",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "30.motion": {
+        "pages": "22",
+        "group": "rod",
+        "setup": "a rod of length L moving perpendicular to its length and B, with B normal to the plane",
+        "target": "motional emf magnitude",
+        "axes": {
+          "L": 1,
+          "v": 1
+        },
+        "law": "|\\varepsilon|=BLv",
+        "why": "فرق الجهد يساوي المجال الداخلي في طول القضيب.",
+        "vector": "rod",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "30.current": {
+        "pages": "23",
+        "group": "rod",
+        "setup": "a sliding rod on closed rails with normal B, speed v and total resistance R",
+        "target": "current magnitude",
+        "axes": {
+          "v": 1,
+          "R": -1
+        },
+        "law": "I=BLv/R",
+        "why": "نقسم القوة الدافعة الحركية على المقاومة الكلية.",
+        "vector": "rod",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "30.drag": {
+        "pages": "24–25",
+        "group": "rod",
+        "setup": "a sliding rod in a closed circuit of resistance R at fixed speed in normal B",
+        "target": "magnetic drag magnitude",
+        "axes": {
+          "B": 2,
+          "R": -1
+        },
+        "law": "F=B^2L^2v/R",
+        "why": "يدخل المجال مرتين في التيار ثم في القوة.",
+        "vector": "drag",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "30.power": {
+        "pages": "24",
+        "group": "rod",
+        "setup": "a sliding rod at constant speed v on closed rails in normal field B",
+        "target": "mechanical input power",
+        "axes": {
+          "B": 2,
+          "v": 2
+        },
+        "law": "P=B^2L^2v^2/R",
+        "why": "القدرة المبذولة تساوي القدرة الحرارية في المقاومة.",
+        "vector": "push",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "30.tau": {
+        "pages": "25–27",
+        "group": "rod",
+        "setup": "a freely sliding rod of mass m on closed rails in normal B",
+        "target": "decay time constant",
+        "axes": {
+          "m": 1,
+          "B": -2
+        },
+        "law": "\\tau=mR/(BL)^2",
+        "why": "زيادة الكتلة تبطئ الاضمحلال وزيادة المجال تسرّعه.",
+        "vector": "drag",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    }
+  },
+  "23": {
+    "flux": {
+      "23.plane": {
+        "pages": "5–7",
+        "group": "flux",
+        "setup": "a flat surface normal to uniform E",
+        "target": "absolute flux",
+        "axes": {
+          "E": 1,
+          "A": 1
+        },
+        "law": "|\\Phi|=EA",
+        "why": "عند التعامد يمر كامل المجال عبر المساحة.",
+        "vector": "geo_projection",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "23.angle": {
+        "pages": "5–7, 43–45",
+        "group": "flux",
+        "setup": "a fixed area with acute angle θ between E and the normal",
+        "target": "flux",
+        "axes": {
+          "E": 1,
+          "cos θ": 1
+        },
+        "law": "\\Phi=EA\\cos\\theta",
+        "why": "الزاوية مع العمود وليست مع السطح.",
+        "vector": "geo_projection",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "23.patch": {
+        "pages": "8–10",
+        "group": "flux",
+        "setup": "a small curved-surface element of area dA with local normal field component En",
+        "target": "local flux magnitude",
+        "axes": {
+          "|En|": 1,
+          "dA": 1
+        },
+        "law": "|d\\Phi|=|E_n|dA",
+        "why": "نجمع مساهمات المركبة العمودية بإشاراتها.",
+        "vector": "geo_projection",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "23.cube": {
+        "pages": "11–12",
+        "group": "flux",
+        "setup": "a cube of side L with E perpendicular to one face",
+        "target": "flux magnitude on that face",
+        "axes": {
+          "E": 1,
+          "L": 2
+        },
+        "law": "|\\Phi_f|=EL^2",
+        "why": "يتساوى فيض الوجهين المتقابلين مقدارًا ويتعاكس إشارة.",
+        "vector": "geo_cube",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "gauss": {
+      "23.enclosed": {
+        "pages": "14–21, 48–51",
+        "group": "gauss",
+        "setup": "a closed surface enclosing N identical positive charges q",
+        "target": "net flux",
+        "axes": {
+          "N": 1,
+          "q": 1
+        },
+        "law": "\\Phi=Nq/\\varepsilon_0",
+        "why": "المجموع الجبري للشحنات الداخلية وحده يحدد الفيض الكلي.",
+        "vector": "geo_inside",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "23.surface": {
+        "pages": "14–15",
+        "group": "gauss",
+        "setup": "a spherical Gaussian surface of radius r centered on a point charge with uniform radial field magnitude E on the surface",
+        "target": "absolute enclosed charge",
+        "axes": {
+          "E": 1,
+          "r": 2
+        },
+        "law": "|Q|=4\\pi\\varepsilon_0 r^2 E",
+        "why": "نضرب شدة المجال في مساحة الكرة ثم في سماحية الفراغ.",
+        "vector": "geo_radial",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "sphere": {
+      "23.outside": {
+        "pages": "27–28",
+        "group": "sphere",
+        "setup": "a uniformly charged insulating sphere observed at r outside it in every trial",
+        "target": "field magnitude",
+        "axes": {
+          "|Q|": 1,
+          "r": -2
+        },
+        "law": "E=k|Q|/r^2",
+        "why": "خارج الكرة نستخدم الشحنة كلها.",
+        "vector": "geo_radial",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "23.volume": {
+        "pages": "29–31",
+        "group": "sphere",
+        "setup": "a Gaussian sphere of radius r wholly within uniform volume charge density ρ",
+        "target": "absolute enclosed charge",
+        "axes": {
+          "|ρ|": 1,
+          "r": 3
+        },
+        "law": "|Q_{in}|=4\\pi|\\rho|r^3/3",
+        "why": "الشحنة المحصورة تتناسب مع حجم الكرة الداخلية.",
+        "vector": "geo_radial",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "23.inner": {
+        "pages": "29–32",
+        "group": "sphere",
+        "setup": "a location r inside a uniformly charged solid insulating sphere of density ρ",
+        "target": "field strength",
+        "axes": {
+          "|ρ|": 1,
+          "r": 1
+        },
+        "law": "E=|\\rho|r/(3\\varepsilon_0)",
+        "why": "يختصر مربع نصف القطر من الحجم فيبقى المجال خطيًا.",
+        "vector": "geo_radial",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "line": {
+      "23.wire": {
+        "pages": "33–35",
+        "group": "line",
+        "setup": "an infinite uniform line of charge at perpendicular distance r",
+        "target": "field strength",
+        "axes": {
+          "|λ|": 1,
+          "r": -1
+        },
+        "law": "E=|\\lambda|/(2\\pi\\varepsilon_0r)",
+        "why": "مساحة الجانب الأسطواني تتناسب مع نصف القطر.",
+        "vector": "geo_wire",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "23.cylinder": {
+        "pages": "33–35",
+        "group": "line",
+        "setup": "a coaxial Gaussian cylinder of length L enclosing a uniform infinite line charge λ",
+        "target": "absolute net flux",
+        "axes": {
+          "|λ|": 1,
+          "L": 1
+        },
+        "law": "|\\Phi|=|\\lambda|L/\\varepsilon_0",
+        "why": "الغطاءان لا يساهمان لأن المجال يوازيهما.",
+        "vector": "geo_cap",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "sheet": {
+      "23.sheet": {
+        "pages": "36–38",
+        "group": "sheet",
+        "setup": "a pillbox through an infinite uniform sheet with cap area A and charge density σ",
+        "target": "absolute flux through one cap",
+        "axes": {
+          "|σ|": 1,
+          "A": 1
+        },
+        "law": "|\\Phi_f|=|\\sigma|A/(2\\varepsilon_0)",
+        "why": "يشترك الغطاءان بالتساوي في الفيض الكلي.",
+        "vector": "geo_sheet",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "23.density": {
+        "pages": "54–55",
+        "group": "sheet",
+        "setup": "a uniformly charged surface with total area A",
+        "target": "surface charge density magnitude",
+        "axes": {
+          "|Q|": 1,
+          "A": -1
+        },
+        "law": "|\\sigma|=|Q|/A",
+        "why": "نقسم الشحنة على كامل المساحة المشحونة.",
+        "vector": "geo_sheet",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    }
+  },
+  "24": {
+    "work": {
+      "24.energy": {
+        "pages": "5–8",
+        "group": "work",
+        "setup": "a charge q crossing potential difference ΔV",
+        "target": "potential energy change magnitude",
+        "axes": {
+          "|q|": 1,
+          "|ΔV|": 1
+        },
+        "law": "|\\Delta U|=|q\\Delta V|",
+        "why": "تتحدد إشارة تغير الطاقة بإشارتي الشحنة وفرق الجهد.",
+        "vector": "geo_energy",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "24.voltage": {
+        "pages": "7–8",
+        "group": "work",
+        "setup": "a known potential energy change ΔU for a probe q",
+        "target": "potential difference magnitude",
+        "axes": {
+          "|ΔU|": 1,
+          "|q|": -1
+        },
+        "law": "|\\Delta V|=|\\Delta U|/|q|",
+        "why": "الجهد طاقة لكل وحدة شحنة.",
+        "vector": "geo_potential",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "24.external": {
+        "pages": "9",
+        "group": "work",
+        "setup": "an external agent moving q slowly with no kinetic energy change",
+        "target": "absolute external work",
+        "axes": {
+          "|q|": 1,
+          "|ΔV|": 1
+        },
+        "law": "|W_{ext}|=|q\\Delta V|",
+        "why": "الشغل الخارجي يساوي تغير طاقة الوضع عند ثبات الطاقة الحركية.",
+        "vector": "geo_external",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "24.ev": {
+        "pages": "10",
+        "group": "work",
+        "setup": "N electrons each accelerated through the same voltage magnitude V",
+        "target": "total energy gain in eV",
+        "axes": {
+          "N": 1,
+          "V": 1
+        },
+        "law": "K_{\\rm total}/\\mathrm{eV}=N(V/\\mathrm{V})",
+        "why": "عبور إلكترون واحد فرق جهد فولت في اتجاه التسارع يكسبه إلكترون فولت.",
+        "vector": "geo_electron",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "uniform": {
+      "24.uniform": {
+        "pages": "12–13",
+        "group": "uniform",
+        "setup": "a displacement d along uniform field E",
+        "target": "potential drop magnitude",
+        "axes": {
+          "E": 1,
+          "d": 1
+        },
+        "law": "|\\Delta V|=Ed",
+        "why": "ينخفض الجهد في اتجاه المجال.",
+        "vector": "geo_potential",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "24.level": {
+        "pages": "14–17",
+        "group": "uniform",
+        "setup": "parallel equipotential planes separated by normal distance d with potential difference ΔV in uniform E",
+        "target": "field strength",
+        "axes": {
+          "|ΔV|": 1,
+          "d": -1
+        },
+        "law": "E=|\\Delta V|/d",
+        "why": "المجال عمودي على سطوح تساوي الجهد.",
+        "vector": "geo_level",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "24.speed": {
+        "pages": "18–19",
+        "group": "uniform",
+        "setup": "a proton released from rest moving distance d along uniform E",
+        "target": "squared speed",
+        "axes": {
+          "E": 1,
+          "d": 1
+        },
+        "law": "v^2=2eEd/m_p",
+        "why": "نقص طاقة الوضع يساوي الزيادة في الطاقة الحركية.",
+        "vector": "geo_proton",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "sources": {
+      "24.point": {
+        "pages": "21",
+        "group": "sources",
+        "setup": "an isolated point source Q at distance r with zero potential at ∞",
+        "target": "potential magnitude",
+        "axes": {
+          "|Q|": 1,
+          "r": -1
+        },
+        "law": "|V|=k|Q|/r",
+        "why": "الجهد كمية قياسية تتناقص مع المسافة لا مربعها.",
+        "vector": "geo_point",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "24.sum": {
+        "pages": "22, 25–26",
+        "group": "sources",
+        "setup": "two identical positive charges Q each at distance r from P",
+        "target": "potential at P",
+        "axes": {
+          "Q": 1,
+          "r": -1
+        },
+        "law": "V_P=2kQ/r",
+        "why": "نجمع الجهود جبريًا دون تحليلها إلى مركبات.",
+        "vector": "geo_sum",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "24.pair": {
+        "pages": "23",
+        "group": "sources",
+        "setup": "a pair of point charges at fixed separation",
+        "target": "interaction energy magnitude",
+        "axes": {
+          "|q₁|": 1,
+          "|q₂|": 1
+        },
+        "law": "|U|=k|q_1q_2|/r",
+        "why": "إشارة طاقة الزوج هي إشارة حاصل ضرب الشحنتين.",
+        "vector": "geo_pair",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "24.triangle": {
+        "pages": "24",
+        "group": "sources",
+        "setup": "three identical charges q at the vertices of an equilateral triangle of side r",
+        "target": "system energy",
+        "axes": {
+          "|q|": 2,
+          "r": -1
+        },
+        "law": "U=3kq^2/r",
+        "why": "توجد ثلاثة أزواج مستقلة ويُحسب كل زوج مرة واحدة.",
+        "vector": "geo_triangle",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "24.insert": {
+        "pages": "27–28",
+        "group": "sources",
+        "setup": "a charge q brought from ∞ to P at potential V due to fixed sources",
+        "target": "potential energy change magnitude",
+        "axes": {
+          "|q|": 1,
+          "|V|": 1
+        },
+        "law": "|\\Delta U|=|qV_P|",
+        "why": "جهد النقطة يُحسب من المصادر قبل إدخال الشحنة.",
+        "vector": "geo_insert",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "conductors": {
+      "24.metal": {
+        "pages": "30–37",
+        "group": "conductors",
+        "setup": "an isolated conducting sphere in electrostatic equilibrium with radius R",
+        "target": "field strength just outside",
+        "axes": {
+          "|Q|": 1,
+          "R": -2
+        },
+        "law": "E=|\\sigma|/\\varepsilon_0=k|Q|/R^2",
+        "why": "المجال داخل المعدن صفر وخارجه مباشرة عمودي على السطح.",
+        "vector": "geo_metal",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    }
+  },
+  "25": {
+    "definition": {
+      "25.charge": {
+        "pages": "7–8",
+        "group": "definition",
+        "setup": "a capacitor C connected to voltage V",
+        "target": "plate charge magnitude",
+        "axes": {
+          "C": 1,
+          "V": 1
+        },
+        "law": "Q=CV",
+        "why": "تتساوى شحنتا اللوحين مقدارًا وتتعاكسان إشارة.",
+        "vector": "lab_25.charge",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "25.volts": {
+        "pages": "7–8, 36",
+        "group": "definition",
+        "setup": "an isolated capacitor with charge Q and capacitance C",
+        "target": "voltage magnitude",
+        "axes": {
+          "Q": 1,
+          "C": -1
+        },
+        "law": "V=Q/C",
+        "why": "عند ثبات الشحنة ينخفض الجهد بزيادة السعة.",
+        "vector": "lab_25.volts",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "geometry": {
+      "25.plates": {
+        "pages": "10–12",
+        "group": "geometry",
+        "setup": "vacuum plates of overlap area A and gap d, neglecting edges",
+        "target": "capacitance",
+        "axes": {
+          "A": 1,
+          "d": -1
+        },
+        "law": "C=\\varepsilon_0 A/d",
+        "why": "تزيد السعة بزيادة التداخل وتقل باتساع الفجوة.",
+        "vector": "lab_25.plates",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "25.field": {
+        "pages": "10–12",
+        "group": "geometry",
+        "setup": "parallel plates held at voltage V with gap d",
+        "target": "field strength",
+        "axes": {
+          "V": 1,
+          "d": -1
+        },
+        "law": "E=V/d",
+        "why": "المجال بين اللوحين يتجه من الجهد الأعلى إلى الأدنى.",
+        "vector": "lab_25.field",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "network": {
+      "25.parallel": {
+        "pages": "15–16",
+        "group": "network",
+        "setup": "N identical capacitors C in parallel",
+        "target": "equivalent capacitance",
+        "axes": {
+          "N": 1,
+          "C": 1
+        },
+        "law": "C_{eq}=NC",
+        "why": "تتساوى الجهود وتتجمع الشحنات.",
+        "vector": "lab_25.parallel",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "25.series": {
+        "pages": "17–18",
+        "group": "network",
+        "setup": "N identical initially uncharged capacitors C in series",
+        "target": "equivalent capacitance",
+        "axes": {
+          "N": -1,
+          "C": 1
+        },
+        "law": "C_{eq}=C/N",
+        "why": "تتساوى مقادير الشحنات وتتجمع فروق الجهد.",
+        "vector": "lab_25.series",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "25.mixed": {
+        "pages": "15–20, 44",
+        "group": "network",
+        "setup": "N parallel branches each containing two identical capacitors C in series",
+        "target": "equivalent capacitance",
+        "axes": {
+          "N": 1,
+          "C": 1
+        },
+        "law": "C_{eq}=NC/2",
+        "why": "نختزل كل فرع إلى نصف السعة ثم نجمع الفروع.",
+        "vector": "lab_25.mixed",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "25.sharing": {
+        "pages": "25–29",
+        "group": "network",
+        "setup": "two isolated capacitors connected in parallel with nonzero net charge magnitude Q on one common node and total capacitance S",
+        "target": "final voltage magnitude",
+        "axes": {
+          "Q": 1,
+          "S": -1
+        },
+        "law": "|V_f|=|Q_{net}|/(C_1+C_2)",
+        "why": "نجمع الشحنات بإشاراتها على العقدة المشتركة قبل القسمة على مجموع السعتين.",
+        "vector": "lab_25.sharing",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "energy": {
+      "25.stored": {
+        "pages": "22–23",
+        "group": "energy",
+        "setup": "a capacitor C charged to voltage V",
+        "target": "stored energy",
+        "axes": {
+          "C": 1,
+          "V": 2
+        },
+        "law": "U=CV^2/2",
+        "why": "الطاقة تتناسب مع مربع الجهد.",
+        "vector": "lab_25.stored",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "25.isolated": {
+        "pages": "22–23, 31",
+        "group": "energy",
+        "setup": "a disconnected capacitor carrying Q with capacitance C",
+        "target": "stored energy",
+        "axes": {
+          "Q": 2,
+          "C": -1
+        },
+        "law": "U=Q^2/(2C)",
+        "why": "بعد الفصل تبقى الشحنة ثابتة عند تغيير السعة وحدها.",
+        "vector": "lab_25.isolated",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "25.density": {
+        "pages": "24, 55",
+        "group": "energy",
+        "setup": "uniform vacuum field E occupying volume Ω",
+        "target": "total energy",
+        "axes": {
+          "E": 2,
+          "Ω": 1
+        },
+        "law": "U=\\varepsilon_0 E^2\\Omega/2",
+        "why": "نضرب كثافة الطاقة في حجم المنطقة.",
+        "vector": "lab_25.density",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "material": {
+      "25.dielectric": {
+        "pages": "31–32, 53",
+        "group": "material",
+        "setup": "plates of fixed area fully filled with dielectric κ and separated by d",
+        "target": "capacitance",
+        "axes": {
+          "κ": 1,
+          "d": -1
+        },
+        "law": "C=\\kappa\\varepsilon_0 A/d",
+        "why": "العازل يزيد السعة سواء اتصلت البطارية أم فُصلت. افترض أن كل قيم κ لا تقل عن واحد.",
+        "vector": "lab_25.dielectric",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "25.breakdown": {
+        "pages": "32, 53",
+        "group": "material",
+        "setup": "a dielectric with limiting field B between plates separated by d",
+        "target": "maximum voltage magnitude",
+        "axes": {
+          "B": 1,
+          "d": 1
+        },
+        "law": "V_{max}=E_{max}d",
+        "why": "حد الجهد يساوي مجال الانهيار مضروبًا في المسافة.",
+        "vector": "lab_25.breakdown",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    }
+  },
+  "26": {
+    "current": {
+      "26.flow": {
+        "pages": "7–8",
+        "group": "current",
+        "setup": "charge magnitude Q crossing a section in time t",
+        "target": "average current magnitude",
+        "axes": {
+          "Q": 1,
+          "t": -1
+        },
+        "law": "I_{avg}=Q/t",
+        "why": "نقسم الشحنة العابرة على الزمن.",
+        "vector": "lab_26.flow",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "26.carriers": {
+        "pages": "9–11",
+        "group": "current",
+        "setup": "a wire of fixed cross section with carrier concentration n_c and drift speed u",
+        "target": "current magnitude",
+        "axes": {
+          "n_c": 1,
+          "u": 1
+        },
+        "law": "I=n_c|q|Au",
+        "why": "يزداد التيار مع عدد الحوامل في وحدة الحجم وسرعة انجرافها.",
+        "vector": "lab_26.carriers",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "26.drift": {
+        "pages": "9–11, 36–37",
+        "group": "current",
+        "setup": "a wire of fixed carrier concentration carrying current I through area A",
+        "target": "drift speed",
+        "axes": {
+          "I": 1,
+          "A": -1
+        },
+        "law": "v_d=I/(n|q|A)",
+        "why": "عند ثبات التيار تتطلب المساحة الأصغر سرعة انجراف أكبر.",
+        "vector": "lab_26.drift",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "26.density": {
+        "pages": "14, 39",
+        "group": "current",
+        "setup": "uniform current I in a cross section A",
+        "target": "current density magnitude",
+        "axes": {
+          "I": 1,
+          "A": -1
+        },
+        "law": "J=I/A",
+        "why": "كثافة التيار هي التيار لكل وحدة مساحة.",
+        "vector": "lab_26.density",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "ohm": {
+      "26.local": {
+        "pages": "14–15",
+        "group": "ohm",
+        "setup": "an ohmic material of conductivity σ in field E",
+        "target": "current density magnitude",
+        "axes": {
+          "σ": 1,
+          "E": 1
+        },
+        "law": "J=\\sigma E",
+        "why": "كثافة التيار في اتجاه المجال وتزداد مع الموصلية.",
+        "vector": "lab_26.local",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "26.ohm": {
+        "pages": "15–16, 20",
+        "group": "ohm",
+        "setup": "a resistor R across voltage V",
+        "target": "current magnitude",
+        "axes": {
+          "V": 1,
+          "R": -1
+        },
+        "law": "I=V/R",
+        "why": "يمر التيار الاصطلاحي داخل المقاومة من الجهد الأعلى إلى الأدنى.",
+        "vector": "lab_26.ohm",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "geometry": {
+      "26.wire": {
+        "pages": "16, 19",
+        "group": "geometry",
+        "setup": "a cylindrical wire of fixed resistivity with length L and radius r",
+        "target": "resistance",
+        "axes": {
+          "L": 1,
+          "r": -2
+        },
+        "law": "R=\\rho L/(\\pi r^2)",
+        "why": "يدخل نصف القطر تربيعيًا في مساحة المقطع.",
+        "vector": "lab_26.wire",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "26.coax": {
+        "pages": "21–22",
+        "group": "geometry",
+        "setup": "radial conduction across a coaxial layer with fixed outer to inner radius ratio b/a, resistivity ρ and length L",
+        "target": "radial resistance",
+        "axes": {
+          "ρ": 1,
+          "L": -1
+        },
+        "law": "R=\\rho\\ln(b/a)/(2\\pi L)",
+        "why": "زيادة الطول توسّع المساحة المتاحة للتيار الشعاعي.",
+        "vector": "lab_26.coax",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "thermal": {
+      "26.temp": {
+        "pages": "24–25, 46",
+        "group": "thermal",
+        "setup": "a metal of positive temperature coefficient α heated by ΔT within its linear range",
+        "target": "fractional resistance increase",
+        "axes": {
+          "α": 1,
+          "ΔT": 1
+        },
+        "law": "\\Delta R/R_0=\\alpha\\Delta T",
+        "why": "نحسب الزيادة النسبية في المقاومة لا المقاومة الكلية.",
+        "vector": "lab_26.temp",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "power": {
+      "26.power": {
+        "pages": "27–28",
+        "group": "power",
+        "setup": "a device drawing I across voltage V",
+        "target": "power absorbed",
+        "axes": {
+          "I": 1,
+          "V": 1
+        },
+        "law": "P=IV",
+        "why": "القدرة معدل انتقال الطاقة.",
+        "vector": "lab_26.power",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "26.joule": {
+        "pages": "28–29",
+        "group": "power",
+        "setup": "a resistor R carrying current I",
+        "target": "heating power",
+        "axes": {
+          "I": 2,
+          "R": 1
+        },
+        "law": "P=I^2R",
+        "why": "عند تثبيت التيار تزداد القدرة بزيادة المقاومة.",
+        "vector": "lab_26.joule",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "26.voltage": {
+        "pages": "28–29, 54",
+        "group": "power",
+        "setup": "a resistor R held at voltage V",
+        "target": "heating power",
+        "axes": {
+          "V": 2,
+          "R": -1
+        },
+        "law": "P=V^2/R",
+        "why": "عند تثبيت الجهد تقل القدرة بزيادة المقاومة.",
+        "vector": "lab_26.voltage",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "26.heater": {
+        "pages": "30–32",
+        "group": "power",
+        "setup": "an ideal heater of power P heating mass m of water through a fixed temperature rise",
+        "target": "heating time",
+        "axes": {
+          "m": 1,
+          "P": -1
+        },
+        "law": "t=mc\\Delta T/P",
+        "why": "نقسم الحرارة اللازمة على القدرة بافتراض عدم فقد طاقة.",
+        "vector": "lab_26.heater",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    }
+  },
+  "27": {
+    "battery": {
+      "27.source": {
+        "pages": "8–11",
+        "group": "battery",
+        "setup": "a battery with emf ε and total loop resistance S including internal resistance",
+        "target": "current",
+        "axes": {
+          "ε": 1,
+          "S": -1
+        },
+        "law": "I=\\varepsilon/(R+r)",
+        "why": "نجمع المقاومة الداخلية والحمل قبل قسمة القوة الدافعة على المجموع.",
+        "vector": "dc_27.source",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "27.loss": {
+        "pages": "10–11",
+        "group": "battery",
+        "setup": "a discharging cell carrying current I with internal resistance r",
+        "target": "difference between emf and terminal voltage",
+        "axes": {
+          "I": 1,
+          "r": 1
+        },
+        "law": "\\varepsilon-V=Ir",
+        "why": "الهبوط الداخلي يساوي الفرق بين القوة الدافعة وجهد الطرفين.",
+        "vector": "dc_27.loss",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "27.terminal": {
+        "pages": "10–13",
+        "group": "battery",
+        "setup": "a battery delivering measured current I to load R",
+        "target": "terminal voltage",
+        "axes": {
+          "I": 1,
+          "R": 1
+        },
+        "law": "V=IR=\\varepsilon-Ir",
+        "why": "جهد طرفي البطارية يساوي هبوط الجهد عبر الحمل.",
+        "vector": "dc_27.terminal",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "power": {
+      "27.total": {
+        "pages": "12–14",
+        "group": "power",
+        "setup": "a discharging battery of emf ε delivering current I",
+        "target": "total power generated",
+        "axes": {
+          "ε": 1,
+          "I": 1
+        },
+        "law": "P=I\\varepsilon",
+        "why": "القدرة الكلية تشمل القدرة المفيدة والفقد الداخلي.",
+        "vector": "dc_27.total",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "27.internal": {
+        "pages": "12–14",
+        "group": "power",
+        "setup": "a cell of internal resistance r carrying current I",
+        "target": "power dissipated inside the cell",
+        "axes": {
+          "I": 2,
+          "r": 1
+        },
+        "law": "P_{int}=I^2r",
+        "why": "نستخدم مقاومة البطارية الداخلية ونربّع التيار.",
+        "vector": "dc_27.internal",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "27.load": {
+        "pages": "12–14, 30",
+        "group": "power",
+        "setup": "a load R across measured terminal voltage V",
+        "target": "load power",
+        "axes": {
+          "V": 2,
+          "R": -1
+        },
+        "law": "P_R=V^2/R",
+        "why": "نستخدم جهد الحمل الفعلي في حساب القدرة المفيدة.",
+        "vector": "dc_27.load",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "network": {
+      "27.series": {
+        "pages": "16–18",
+        "group": "network",
+        "setup": "N identical resistors R in series",
+        "target": "equivalent resistance",
+        "axes": {
+          "N": 1,
+          "R": 1
+        },
+        "law": "R_{eq}=NR",
+        "why": "يمر تيار واحد وتتجمع فروق الجهد.",
+        "vector": "dc_27.series",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "27.parallel": {
+        "pages": "19–21",
+        "group": "network",
+        "setup": "N identical resistors R in parallel",
+        "target": "equivalent resistance",
+        "axes": {
+          "N": -1,
+          "R": 1
+        },
+        "law": "R_{eq}=R/N",
+        "why": "الجهد مشترك وتتجمع التيارات.",
+        "vector": "dc_27.parallel",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "27.mixed": {
+        "pages": "22–26",
+        "group": "network",
+        "setup": "N parallel paths each with two resistors R in series",
+        "target": "equivalent resistance",
+        "axes": {
+          "N": -1,
+          "R": 1
+        },
+        "law": "R_{eq}=2R/N",
+        "why": "نجمع مقاومتي كل مسار ثم نوصل المسارات على التوازي.",
+        "vector": "dc_27.mixed",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "27.branch": {
+        "pages": "19–21, 27–30",
+        "group": "network",
+        "setup": "a branch of resistance R across common voltage V",
+        "target": "branch current",
+        "axes": {
+          "V": 1,
+          "R": -1
+        },
+        "law": "I_b=V/R_b",
+        "why": "يتوزع التيار وفق مقاومة كل فرع ولا يلزم أن ينقسم بالتساوي.",
+        "vector": "dc_27.branch",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "kirchhoff": {
+      "27.node": {
+        "pages": "33–34, 40–42",
+        "group": "kirchhoff",
+        "setup": "a node with N equal incoming currents i and one outgoing wire",
+        "target": "outgoing current",
+        "axes": {
+          "N": 1,
+          "i": 1
+        },
+        "law": "I_{out}=Ni",
+        "why": "مجموع التيارات الداخلة يساوي مجموع الخارجة.",
+        "vector": "dc_27.node",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "27.loop": {
+        "pages": "35–39",
+        "group": "kirchhoff",
+        "setup": "a loop traversed along current I through a resistor R",
+        "target": "magnitude of the voltage drop",
+        "axes": {
+          "I": 1,
+          "R": 1
+        },
+        "law": "|\\Delta V|=IR",
+        "why": "المرور مع التيار يخفض الجهد وعكسه يرفعه.",
+        "vector": "dc_27.loop",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "27.opposed": {
+        "pages": "35–39",
+        "group": "kirchhoff",
+        "setup": "two opposing ideal sources with nonzero net emf D in a loop of resistance S",
+        "target": "loop current magnitude",
+        "axes": {
+          "D": 1,
+          "S": -1
+        },
+        "law": "I=|\\varepsilon_1-\\varepsilon_2|/S",
+        "why": "نطرح القوتين الدافعتين المتعاكستين ونحدد الاتجاه بالمصدر الأكبر.",
+        "vector": "dc_27.opposed",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    }
+  },
+  "28": {
+    "force": {
+      "28.force": {
+        "pages": "11–17",
+        "group": "force",
+        "setup": "a fixed charge moving perpendicular to B at speed v",
+        "target": "magnetic force magnitude",
+        "axes": {
+          "v": 1,
+          "B": 1
+        },
+        "law": "F=|q|vB",
+        "why": "تتعامد القوة مع السرعة والمجال.",
+        "vector": "dc_28.force",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "28.angle": {
+        "pages": "11–17",
+        "group": "force",
+        "setup": "a particle at fixed speed and charge with nonzero angle θ to B and positive sin θ",
+        "target": "magnetic force magnitude",
+        "axes": {
+          "B": 1,
+          "sin θ": 1
+        },
+        "law": "F=|q|vB\\sin\\theta",
+        "why": "المركبة العمودية للسرعة وحدها تساهم في القوة.",
+        "vector": "dc_28.angle",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "orbit": {
+      "28.radius": {
+        "pages": "19–21, 23",
+        "group": "orbit",
+        "setup": "a fixed particle moving normally to uniform B",
+        "target": "orbit radius",
+        "axes": {
+          "v": 1,
+          "B": -1
+        },
+        "law": "r=mv/(|q|B)",
+        "why": "القوة المغناطيسية هي القوة المركزية ولا تغيّر مقدار السرعة.",
+        "vector": "dc_28.radius",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "28.omega": {
+        "pages": "21, 26",
+        "group": "orbit",
+        "setup": "particles of equal charge magnitude moving in circles",
+        "target": "angular speed",
+        "axes": {
+          "B": 1,
+          "m": -1
+        },
+        "law": "\\omega=|q|B/m",
+        "why": "تختصر السرعة عند قسمة السرعة الخطية على نصف القطر.",
+        "vector": "dc_28.omega",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "28.period": {
+        "pages": "21",
+        "group": "orbit",
+        "setup": "particles of equal charge magnitude in circular orbits",
+        "target": "period",
+        "axes": {
+          "m": 1,
+          "B": -1
+        },
+        "law": "T=2\\pi m/(|q|B)",
+        "why": "الزمن الدوري يتناسب عكسيًا مع السرعة الزاوية.",
+        "vector": "dc_28.period",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "28.helix": {
+        "pages": "22–26",
+        "group": "orbit",
+        "setup": "a fixed particle in helical motion with transverse speed u and fixed axial speed",
+        "target": "helix radius",
+        "axes": {
+          "u": 1,
+          "B": -1
+        },
+        "law": "r=mv_\\perp/(|q|B)",
+        "why": "المركبة الموازية تبقى ثابتة، والمركبة العمودية تحدد نصف القطر.",
+        "vector": "dc_28.helix",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "crossed": {
+      "28.lorentz": {
+        "pages": "29",
+        "group": "crossed",
+        "setup": "a particle with electric and magnetic forces in the same direction, effective field S = E + vB for perpendicular motion",
+        "target": "net force magnitude",
+        "axes": {
+          "|q|": 1,
+          "S": 1
+        },
+        "law": "F=|q|(E+vB)",
+        "why": "نجمع القوتين كمتجهين، ونجمع المقدارين عند تطابق الاتجاهين فقط.",
+        "vector": "dc_28.lorentz",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "28.selector": {
+        "pages": "29–30",
+        "group": "crossed",
+        "setup": "a velocity selector with mutually perpendicular velocity and fields E and B",
+        "target": "undeflected speed",
+        "axes": {
+          "E": 1,
+          "B": -1
+        },
+        "law": "v=E/B",
+        "why": "يتساوى مقدارا القوتين وتتعاكسان فتختصر الشحنة.",
+        "vector": "dc_28.selector",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "28.spectrum": {
+        "pages": "31–32",
+        "group": "crossed",
+        "setup": "ions entering an analyzer field B at the same selected speed with measured radius r",
+        "target": "mass-to-charge magnitude ratio",
+        "axes": {
+          "B": 1,
+          "r": 1
+        },
+        "law": "m/|q|=Br/v",
+        "why": "نستخدم مجال التحليل وسرعة الخروج من المنتقي.",
+        "vector": "dc_28.spectrum",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "28.analyzer": {
+        "pages": "30–32",
+        "group": "crossed",
+        "setup": "a fixed ion passing selector fields E and B then a fixed analyzer field B₀",
+        "target": "analyzer radius",
+        "axes": {
+          "E": 1,
+          "B": -1
+        },
+        "law": "r=mE/(|q|BB_0)",
+        "why": "نعوض عن سرعة الدخول بنسبة المجالين في المنتقي.",
+        "vector": "dc_28.analyzer",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "accelerator": {
+      "28.cyclotron": {
+        "pages": "34–36",
+        "group": "accelerator",
+        "setup": "a given particle in a nonrelativistic cyclotron with maximum radius r",
+        "target": "maximum kinetic energy",
+        "axes": {
+          "B": 2,
+          "r": 2
+        },
+        "law": "K_{max}=q^2B^2r^2/(2m)",
+        "why": "نحسب السرعة عند الحافة ثم نربّعها في قانون الطاقة الحركية.",
+        "vector": "dc_28.cyclotron",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "wire": {
+      "28.wire": {
+        "pages": "38–41",
+        "group": "wire",
+        "setup": "a straight wire carrying current I perpendicular to fixed B over length L",
+        "target": "magnetic force magnitude",
+        "axes": {
+          "I": 1,
+          "L": 1
+        },
+        "law": "F=ILB",
+        "why": "يتبع متجه الطول التيار الاصطلاحي.",
+        "vector": "dc_28.wire",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "28.cross": {
+        "pages": "38–42",
+        "group": "wire",
+        "setup": "a straight wire carrying fixed current at a fixed nonzero angle with positive sine to B",
+        "target": "magnetic force magnitude",
+        "axes": {
+          "B": 1,
+          "L": 1
+        },
+        "law": "F=ILB\\sin\\theta",
+        "why": "نرتّب الضرب الاتجاهي بحيث يأتي متجه طول السلك قبل المجال.",
+        "vector": "dc_28.cross",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    }
+  },
+  "29": {
+    "Biot-Savart": {
+      "29.element": {
+        "pages": "9–10",
+        "group": "Biot-Savart",
+        "setup": "a fixed current element length perpendicular to the displacement to P",
+        "target": "field contribution magnitude",
+        "axes": {
+          "I": 1,
+          "r": -2
+        },
+        "law": "dB=\\mu_0 I\\,ds/(4\\pi r^2)",
+        "why": "عنصر التيار الصغير يعطي اعتمادًا عكسيًا على مربع المسافة.",
+        "vector": "coil_29.element",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "29.angle": {
+        "pages": "9–10",
+        "group": "Biot-Savart",
+        "setup": "an element of fixed length at fixed distance, with positive sine of the angle θ between current and displacement",
+        "target": "field contribution magnitude",
+        "axes": {
+          "I": 1,
+          "sin θ": 1
+        },
+        "law": "dB=\\mu_0 I\\,ds\\sin\\theta/(4\\pi r^2)",
+        "why": "الزاوية بين اتجاه التيار ومتجه الإزاحة إلى نقطة الرصد.",
+        "vector": "coil_29.angle",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "wires": {
+      "29.pair": {
+        "pages": "12–13",
+        "group": "wires",
+        "setup": "two long parallel wires at fixed separation",
+        "target": "force magnitude per unit length",
+        "axes": {
+          "I₁": 1,
+          "I₂": 1
+        },
+        "law": "F/\\ell=\\mu_0 I_1 I_2/(2\\pi d)",
+        "why": "التياران المتوافقان يتجاذبان والمتعاكسان يتنافران.",
+        "vector": "coil_29.pair",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "29.length": {
+        "pages": "12–13",
+        "group": "wires",
+        "setup": "a segment of length ℓ in a long wire parallel to a second wire at separation d, both currents fixed",
+        "target": "force magnitude on the segment",
+        "axes": {
+          "ℓ": 1,
+          "d": -1
+        },
+        "law": "F=\\mu_0 I_1I_2\\ell/(2\\pi d)",
+        "why": "القوة تزيد مع طول الجزء المدروس وتقل بزيادة المسافة.",
+        "vector": "coil_29.length",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "Ampere": {
+      "29.ampere": {
+        "pages": "15–16",
+        "group": "Ampere",
+        "setup": "a closed path enclosing N equal codirectional currents I",
+        "target": "absolute circulation of B",
+        "axes": {
+          "N": 1,
+          "I": 1
+        },
+        "law": "|\\oint\\vec B\\cdot d\\vec s|=\\mu_0NI",
+        "why": "نحسب التيار المحصور جبريًا وفق اتجاه المرور على المسار.",
+        "vector": "coil_29.ampere",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "29.outer": {
+        "pages": "17–18",
+        "group": "Ampere",
+        "setup": "a point at r outside a uniform long cylindrical conductor in every trial",
+        "target": "field magnitude",
+        "axes": {
+          "I": 1,
+          "r": -1
+        },
+        "law": "B=\\mu_0I/(2\\pi r)",
+        "why": "المسار الخارجي يحصر كامل التيار.",
+        "vector": "coil_29.outer",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "29.enclosed": {
+        "pages": "19–20",
+        "group": "Ampere",
+        "setup": "a circular path of radius r inside a wire of fixed radius R carrying uniformly distributed current I",
+        "target": "enclosed current magnitude",
+        "axes": {
+          "I": 1,
+          "r": 2
+        },
+        "law": "I_{in}=I r^2/R^2",
+        "why": "نسبة التيار المحصور تساوي نسبة مساحتي المقطعين.",
+        "vector": "coil_29.enclosed",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "29.inner": {
+        "pages": "19–20",
+        "group": "Ampere",
+        "setup": "a point r inside a wire of fixed radius R with uniform current distribution",
+        "target": "field magnitude",
+        "axes": {
+          "I": 1,
+          "r": 1
+        },
+        "law": "B=\\mu_0 I r/(2\\pi R^2)",
+        "why": "التيار المحصور يتناسب مع مربع نصف القطر، ومحيط المسار يتناسب مع نصف القطر.",
+        "vector": "coil_29.inner",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "solenoid": {
+      "29.solenoid": {
+        "pages": "22–25",
+        "group": "solenoid",
+        "setup": "a long solenoid with turn density D and current I",
+        "target": "interior field strength",
+        "axes": {
+          "D": 1,
+          "I": 1
+        },
+        "law": "B=\\mu_0 nI,\\quad n=N/\\ell",
+        "why": "كثافة اللفات هي عددها لكل وحدة طول.",
+        "vector": "coil_29.solenoid",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "29.turns": {
+        "pages": "24–25",
+        "group": "solenoid",
+        "setup": "a long solenoid carrying fixed current",
+        "target": "interior field strength",
+        "axes": {
+          "N": 1,
+          "ℓ": -1
+        },
+        "law": "B=\\mu_0 NI/\\ell",
+        "why": "زيادة الطول عند ثبات عدد اللفات تقلل كثافتها.",
+        "vector": "coil_29.turns",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "flux": {
+      "29.flux": {
+        "pages": "27–28",
+        "group": "flux",
+        "setup": "a uniform field perpendicular to a flat area A",
+        "target": "absolute magnetic flux",
+        "axes": {
+          "B": 1,
+          "A": 1
+        },
+        "law": "|\\Phi_B|=BA",
+        "why": "المجال العمودي على السطح يوازي متجه المساحة.",
+        "vector": "coil_29.flux",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "29.loop": {
+        "pages": "29–31",
+        "group": "flux",
+        "setup": "a rectangular loop beside a long wire with fixed near edge distance c and width a, side b parallel to the wire",
+        "target": "absolute flux",
+        "axes": {
+          "I": 1,
+          "b": 1
+        },
+        "law": "|\\Phi_B|=\\frac{\\mu_0 Ib}{2\\pi}\\ln(1+a/c)",
+        "why": "المجال يتغير عبر العرض، لذا نكامل من الحافة القريبة إلى البعيدة.",
+        "vector": "coil_29.loop",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "29.closed": {
+        "pages": "32–33",
+        "group": "flux",
+        "setup": "a closed surface with uniform inward normal field magnitude B on area A and only outward flux elsewhere",
+        "target": "total outward contribution magnitude",
+        "axes": {
+          "B": 1,
+          "A": 1
+        },
+        "law": "\\oint\\vec B\\cdot d\\vec A=0,\\quad \\Phi_{out}=BA",
+        "why": "الفيض الكلي صفر، لذا يعادل الفيض الخارج مقدار الداخل.",
+        "vector": "coil_29.closed",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    }
+  },
+  "31": {
+    "induction": {
+      "31.emf": {
+        "pages": "10–11, 15",
+        "group": "induction",
+        "setup": "a coil of constant inductance L with current slope magnitude s",
+        "target": "self-induced emf magnitude",
+        "axes": {
+          "L": 1,
+          "s": 1
+        },
+        "law": "|\\varepsilon_L|=L|di/dt|",
+        "why": "الإشارة تعارض تغير التيار لا اتجاه التيار نفسه.",
+        "vector": "coil_31.emf",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "31.ramp": {
+        "pages": "11–13",
+        "group": "induction",
+        "setup": "a fixed inductor with a linear current change of magnitude D during time t",
+        "target": "emf magnitude",
+        "axes": {
+          "D": 1,
+          "t": -1
+        },
+        "law": "|\\varepsilon_L|=L|\\Delta i|/\\Delta t",
+        "why": "ميل منحنى التيار هو التغير مقسومًا على الزمن.",
+        "vector": "coil_31.ramp",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "31.measure": {
+        "pages": "12–13",
+        "group": "induction",
+        "setup": "measurements of emf magnitude V and nonzero current slope magnitude s across different linear inductors",
+        "target": "inferred inductance",
+        "axes": {
+          "V": 1,
+          "s": -1
+        },
+        "law": "L=|\\varepsilon_L|/|di/dt|",
+        "why": "نقسم مقدار القوة الدافعة على مقدار الميل، ووحدة الناتج هنري.",
+        "vector": "coil_31.measure",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "31.link": {
+        "pages": "12",
+        "group": "induction",
+        "setup": "different coils carrying fixed nonzero current i, with N turns and per-turn flux magnitude Φ",
+        "target": "inductance",
+        "axes": {
+          "N": 1,
+          "Φ": 1
+        },
+        "law": "L=N|\\Phi|/|i|",
+        "why": "نجمع فيض اللفات قبل القسمة على التيار.",
+        "vector": "coil_31.link",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "31.perturn": {
+        "pages": "12–14",
+        "group": "induction",
+        "setup": "coils with equal inductance L carrying current i",
+        "target": "flux magnitude per turn",
+        "axes": {
+          "i": 1,
+          "N": -1
+        },
+        "law": "|\\Phi|=L|i|/N",
+        "why": "الفيض لكل لفة هو الفيض المرتبط الكلي مقسومًا على عدد اللفات.",
+        "vector": "coil_31.perturn",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "geometry": {
+      "31.turns": {
+        "pages": "14–16",
+        "group": "geometry",
+        "setup": "a long air solenoid of fixed cross section",
+        "target": "inductance",
+        "axes": {
+          "N": 2,
+          "ℓ": -1
+        },
+        "law": "L=\\mu_0N^2A/\\ell",
+        "why": "عدد اللفات يدخل مرة في المجال ومرة في الفيض المرتبط.",
+        "vector": "coil_31.turns",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "31.area": {
+        "pages": "14–16",
+        "group": "geometry",
+        "setup": "long air solenoids with equal total turns",
+        "target": "inductance",
+        "axes": {
+          "A": 1,
+          "ℓ": -1
+        },
+        "law": "L=\\mu_0N^2A/\\ell",
+        "why": "مع ثبات عدد اللفات تزيد السعة الحثية باتساع المقطع وتقل بزيادة الطول.",
+        "vector": "coil_31.area",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "31.density": {
+        "pages": "16",
+        "group": "geometry",
+        "setup": "a long air solenoid with turn density D and volume V",
+        "target": "inductance",
+        "axes": {
+          "D": 2,
+          "V": 1
+        },
+        "law": "L=\\mu_0 n^2V,\\quad n=N/\\ell",
+        "why": "نستخدم مربع كثافة اللفات عند كتابة القانون بدلالة الحجم.",
+        "vector": "coil_31.density",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "31.stretch": {
+        "pages": "16",
+        "group": "geometry",
+        "setup": "a long air solenoid with fixed turns per unit length",
+        "target": "inductance",
+        "axes": {
+          "A": 1,
+          "ℓ": 1
+        },
+        "law": "L=\\mu_0 n^2 A\\ell",
+        "why": "ثبات كثافة اللفات يعني إضافة لفات عند زيادة الطول.",
+        "vector": "coil_31.stretch",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "energy": {
+      "31.energy": {
+        "pages": "18",
+        "group": "energy",
+        "setup": "an inductor L carrying current magnitude i",
+        "target": "stored energy",
+        "axes": {
+          "L": 1,
+          "i": 2
+        },
+        "law": "U_B=Li^2/2",
+        "why": "الطاقة تعتمد على مربع التيار فلا تتغير بعكسه مع ثبات المقدار.",
+        "vector": "coil_31.energy",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "31.volume": {
+        "pages": "19",
+        "group": "energy",
+        "setup": "a uniform magnetic field in an air solenoid of volume V",
+        "target": "total magnetic energy",
+        "axes": {
+          "B": 2,
+          "V": 1
+        },
+        "law": "U_B=B^2V/(2\\mu_0)",
+        "why": "الطاقة الكلية تساوي كثافة الطاقة مضروبة في الحجم.",
+        "vector": "coil_31.volume",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "31.unit": {
+        "pages": "19",
+        "group": "energy",
+        "setup": "a solenoid storing magnetic energy U uniformly in volume V",
+        "target": "magnetic energy density",
+        "axes": {
+          "U": 1,
+          "V": -1
+        },
+        "law": "u_B=U_B/V=B^2/(2\\mu_0)",
+        "why": "كثافة الطاقة مقدار الطاقة لكل وحدة حجم.",
+        "vector": "coil_31.unit",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "31.combine": {
+        "pages": "16, 18–19",
+        "group": "energy",
+        "setup": "long air solenoids with turn density D carrying current i",
+        "target": "magnetic energy density",
+        "axes": {
+          "D": 2,
+          "i": 2
+        },
+        "law": "u_B=\\mu_0 n^2i^2/2",
+        "why": "نعوض عن المجال داخل الملف ثم نربّع حاصل ضرب كثافة اللفات في التيار.",
+        "vector": "coil_31.combine",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    }
+  },
+  "32": {
+    "source": {
+      "32.source": {
+        "pages": "10–13",
+        "group": "source",
+        "setup": "a sinusoidal source observed for time t at frequency f",
+        "target": "accumulated phase in radians without wrapping",
+        "axes": {
+          "f": 1,
+          "t": 1
+        },
+        "law": "\\theta=\\omega t=2\\pi ft",
+        "why": "كل دورة تقابل زاوية مقدارها 2π راديان.",
+        "vector": "ac_source",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "resistor": {
+      "32.resistor": {
+        "pages": "16–19, 25",
+        "group": "resistor",
+        "setup": "a sinusoidal source with peak voltage V across a pure resistance R",
+        "target": "peak current",
+        "axes": {
+          "V": 1,
+          "R": -1
+        },
+        "law": "I_{max}=V_{max}/R",
+        "why": "التيار والجهد في المقاومة متفقان في الطور.",
+        "vector": "ac_resistor",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "32.rms": {
+        "pages": "20–25",
+        "group": "resistor",
+        "setup": "a sinusoidal peak voltage V across a resistor R",
+        "target": "RMS current",
+        "axes": {
+          "V": 1,
+          "R": -1
+        },
+        "law": "I_{rms}=V_{max}/(\\sqrt{2}R)",
+        "why": "القيمة الفعالة ليست المتوسط الجبري. نقسم قيمة القمة على جذر اثنين.",
+        "vector": "ac_rms",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "32.heat": {
+        "pages": "21–24",
+        "group": "resistor",
+        "setup": "a resistor R carrying a sinusoidal peak current I",
+        "target": "average power",
+        "axes": {
+          "I": 2,
+          "R": 1
+        },
+        "law": "P_{avg}=I_{max}^2 R/2",
+        "why": "متوسط مربع الجيب خلال دورة كاملة يساوي النصف.",
+        "vector": "ac_heat",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "reactance": {
+      "32.inductor": {
+        "pages": "27–32",
+        "group": "reactance",
+        "setup": "a pure inductor L at frequency f",
+        "target": "inductive reactance",
+        "axes": {
+          "f": 1,
+          "L": 1
+        },
+        "law": "X_L=2\\pi f L",
+        "why": "تزداد المفاعلة الحثية مع التردد ويتأخر التيار عن الجهد بربع دورة.",
+        "vector": "ac_inductor",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "32.capacitor": {
+        "pages": "34–39",
+        "group": "reactance",
+        "setup": "a pure capacitor C at frequency f",
+        "target": "capacitive reactance",
+        "axes": {
+          "f": -1,
+          "C": -1
+        },
+        "law": "X_C=1/(2\\pi f C)",
+        "why": "تتناقص المفاعلة السعوية مع التردد ويسبق التيار الجهد بربع دورة.",
+        "vector": "ac_capacitor",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "series": {
+      "32.impedance": {
+        "pages": "41–46, 50–51",
+        "group": "series",
+        "setup": "a series RLC circuit with measured impedance magnitude Z and peak source voltage V",
+        "target": "peak current",
+        "axes": {
+          "V": 1,
+          "Z": -1
+        },
+        "law": "I_{max}=V_{max}/Z,\\quad Z=\\sqrt{R^2+(X_L-X_C)^2}",
+        "why": "نطرح المفاعلتين قبل الجمع التربيعي مع المقاومة.",
+        "vector": "ac_impedance",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "32.phase": {
+        "pages": "43–49",
+        "group": "series",
+        "setup": "a series RLC circuit with nonzero absolute reactance difference D and resistance R",
+        "target": "absolute tangent of phase angle",
+        "axes": {
+          "D": 1,
+          "R": -1
+        },
+        "law": "|\\tan\\phi|=|X_L-X_C|/R",
+        "why": "تحدد إشارة فرق المفاعلتين من يسبق الآخر، والمقدار يحدد ميل متجه الجهد.",
+        "vector": "ac_phase",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "power": {
+      "32.power": {
+        "pages": "55–57",
+        "group": "power",
+        "setup": "a series RLC circuit with fixed positive power factor and RMS readings V and I",
+        "target": "average power",
+        "axes": {
+          "V": 1,
+          "I": 1
+        },
+        "law": "P_{avg}=V_{rms}I_{rms}\\cos\\phi",
+        "why": "نضرب القيم الفعالة في معامل القدرة، وهو يساوي المقاومة مقسومة على الممانعة.",
+        "vector": "ac_power",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    },
+    "resonance": {
+      "32.resonance": {
+        "pages": "59–60",
+        "group": "resonance",
+        "setup": "a series RLC circuit with inductance L and capacitance C",
+        "target": "squared resonant angular frequency",
+        "axes": {
+          "L": -1,
+          "C": -1
+        },
+        "law": "\\omega_0^2=1/(LC)",
+        "why": "عند الرنين تتساوى المفاعلتان. المطلوب هنا مربع التردد الزاوي.",
+        "vector": "ac_resonance",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "32.peak": {
+        "pages": "59–60",
+        "group": "resonance",
+        "setup": "a series RLC circuit driven at resonance by RMS voltage V",
+        "target": "maximum average power",
+        "axes": {
+          "V": 2,
+          "R": -1
+        },
+        "law": "P_{max}=V_{rms}^2/R",
+        "why": "تساوي المفاعلتين يجعل الممانعة مساوية للمقاومة ومعامل القدرة واحدًا.",
+        "vector": "ac_peak",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "32.width": {
+        "pages": "61–63",
+        "group": "resonance",
+        "setup": "a series RLC circuit with resistance R and inductance L",
+        "target": "angular bandwidth",
+        "axes": {
+          "R": 1,
+          "L": -1
+        },
+        "law": "\\Delta\\omega=R/L",
+        "why": "عرض النطاق هو الفرق بين الترددين الزاويين عند نصف القدرة العظمى.",
+        "vector": "ac_width",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      },
+      "32.quality": {
+        "pages": "61–63",
+        "group": "resonance",
+        "setup": "a series circuit with resonant angular frequency W and angular bandwidth D",
+        "target": "quality factor",
+        "axes": {
+          "W": 1,
+          "D": -1
+        },
+        "law": "Q=\\omega_0/\\Delta\\omega",
+        "why": "عند ثبات تردد الرنين يزداد معامل الجودة كلما ضاق النطاق.",
+        "vector": "ac_quality",
+        "angles": [
+          "scale",
+          "rank",
+          "vector",
+          "trap",
+          "graph",
+          "limit"
+        ]
+      }
+    }
+  }
+}

@@ -1,12 +1,12 @@
 importScripts('runtime/pyodide.js');
-const modules=['engine','chapters','laws','tutor','notation','numerical','conceptual','adaptive'];
+const modules=['engine','chapters','laws','tutor','notation','numerical','conceptual','adaptive','prediction_validation','gauss_potential','cap_current','dc_magnet','sources_inductance','ac_resonance','prediction_models','predictive'];
 const ready=Promise.all([loadPyodide({indexURL:new URL('runtime/',location.href).href}),
- ...modules.map(name=>fetch(name+'.py?v=14').then(r=>{
+ ...modules.map(name=>fetch(name+'.py?v=21').then(r=>{
  if(!r.ok)throw Error(name+' unavailable');
  return r.text();
  }))]).then(([py,...sources])=>{
  modules.forEach((name,i)=>py.FS.writeFile(name+'.py',sources[i]));
- py.runPython('from adaptive import generate; import json');
+ py.runPython('from predictive import dispatch as generate; import json');
  return py;
 });
 onmessage=async ({data})=>{
