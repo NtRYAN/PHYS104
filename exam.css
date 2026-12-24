@@ -93,3 +93,13 @@
  .sourceQuiz .answers:has(button>span) button{justify-content:flex-start;padding:10px 14px;gap:12px}
  .sourceQuiz .answers:has(button>span) button b{display:grid}
 }
+.examZoom{display:block;margin:10px auto 0;padding:8px 16px;border-radius:24px;border:1px solid #d4ccef;color:#302059;background:#f3f1fc;font:600 15px inherit;cursor:zoom-in}
+dialog.examLens{width:min(96vw,1280px);max-width:96vw;padding:12px;border-radius:22px;border:none;background:#191822;color:white;margin:auto}
+.examLens::backdrop{background:#06060cde}
+.examLens form,.examLens label{display:flex;align-items:center;justify-content:center;gap:10px}
+.examLens form{padding-bottom:12px;flex-wrap:wrap}
+.examLens input{accent-color:#baaaff;width:min(32vw,270px);direction:ltr}
+.examLens button{background:#eeeaff;border:none;border-radius:20px;padding:7px 14px;color:#21193e}
+.examLens>div{overflow:auto;max-height:72dvh;background:white;border-radius:10px;overscroll-behavior:contain}
+.examLens img{display:block;max-width:none!important;height:auto}
+.sourceQuiz .figureOnly img[src*="questions/review/"]{filter:grayscale(1) contrast(1.08) invert(1)}

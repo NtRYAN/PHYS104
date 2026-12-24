@@ -87,8 +87,33 @@ function paperCard(q,position){
  const figure=q.diagram||(src?`<a href="${src}" target="_blank" rel="noopener"><img loading="lazy" src="${src}" alt="${q.fig?'رسم':'صورة'} السؤال ${position+1}، اضغط للتكبير"></a>`:'');
  return `<article class="sheet" dir="ltr"><div class="stamp">${stamp}</div>
  ${q.text?`<div class="stem" dir="auto">${q.text}</div>`:''}
- ${figure?`<div class="diagramFrame ${q.fig||q.diagram?'figureOnly':'fullScan'}">${figure}</div>`:''}</article>`;
+ ${figure?`<div class="diagramFrame ${q.fig||q.diagram?'figureOnly':'fullScan'}">${figure}</div>${src&&!q.diagram?'<button class="examZoom" type="button">تكبير '+(q.fig?'الرسم':'السؤال')+'</button>':''}`:''}</article>`;
 }
+document.addEventListener('click',event=>{
+ const trigger=event.target.closest('.examZoom,.diagramFrame a');
+ if(!trigger||event.ctrlKey||event.metaKey)return;
+ const original=trigger.closest('.sheet')?.querySelector('.diagramFrame img');
+ if(!original)return;
+ event.preventDefault();
+ const dialog=document.createElement('dialog');
+ dialog.className='examLens';
+ dialog.setAttribute('aria-label','تكبير الصورة');
+ dialog.innerHTML='<form method="dialog"><button>إغلاق</button><label>التكبير <input type="range" min="100" max="450" step="25" value="100"></label><output></output></form><div dir="ltr" tabindex="0"><img></div>';
+ const img=dialog.querySelector('img'),slider=dialog.querySelector('input'),pane=dialog.querySelector('div');
+ img.alt=original.alt;img.src=original.src;
+ slider.oninput=()=>{
+  const x=(pane.scrollLeft+pane.clientWidth/2)/pane.scrollWidth;
+  img.style.width=slider.value+'%';
+  pane.scrollLeft=pane.scrollWidth*x-pane.clientWidth/2;
+  dialog.querySelector('output').value=slider.value+'%';
+ };
+ dialog.onclose=()=>dialog.remove();
+ document.body.append(dialog);
+ dialog.showModal();
+ slider.value=Math.min(225,Math.max(100,Math.round(original.naturalWidth/pane.clientWidth*4)*25));
+ slider.oninput();
+ pane.scrollLeft=0;
+});
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||!$('.sourceQuiz #next')||$('dialog[open]')||!$('#calcModal').classList.contains('hidden')||e.target.closest('input,textarea,select,[contenteditable=true]'))return;
  const k=e.key.toUpperCase();
