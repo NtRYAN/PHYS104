@@ -66,3 +66,22 @@
 .solution img{width:100%;border-radius:12px;margin-top:12px}
 [data-theme=light] .sourceQuiz .answers .right{color:#00674f}
 [data-theme=light] .sourceQuiz .answers .wrong{color:#a51d34}
+.reviewNotice{margin:14px 0;text-align:center;font-size:14px}
+.paperResults .reviewScore{color:var(--cyan);font:700 clamp(28px,4vw,42px) Arial}
+.paperResults .reviewItem{margin-top:20px;overflow-wrap:anywhere}
+.paperResults .reviewItem[hidden]{display:none}
+.reviewItem .sheet{margin-top:16px}
+.reviewItem .sheet img,.reviewItem .paper{max-width:100%;height:auto}
+.reviewChoices{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.reviewChoices span{background:var(--surface-alt);padding:9px 15px;border-radius:14px;max-width:100%}
+.reviewChoices span+span,.reviewItem[data-result=right]>.row b{color:#78efb4}
+.reviewItem[data-result=wrong]>.row b,.reviewItem[data-result=wrong] .reviewChoices span:first-child{color:#ffa6ad}
+.bright .reviewChoices span+span,.bright .reviewItem[data-result=right]>.row b{color:#116339}
+.bright .reviewItem[data-result=wrong]>.row b,.bright .reviewItem[data-result=wrong] .reviewChoices span:first-child{color:#a12837}
+.reviewWhy{line-height:1.9;margin:18px 0 0;overflow-x:auto}
+.reviewFilters [aria-pressed=true]{outline:2px solid var(--violet);background:#9d8df129}
+.paperResults .reviewFilters{gap:10px;flex-wrap:wrap}
+.paperResults .reviewItem,.paperResults .sheet,.paperResults .reviewChoices span{min-width:0;max-width:100%;overflow-x:auto}
+.paperResults .row,.paperResults .tools{flex-wrap:wrap}
+.paperResults .reviewChoices bdi{overflow-wrap:anywhere}
+.paperResults .reviewWhy{direction:ltr;text-align:right;unicode-bidi:plaintext}
