@@ -18,7 +18,7 @@ function icon(key){
 }
 const names=['المجالات الكهربائية','توزيع الشحنة وقانون غاوس','الجهد الكهربائي','السعة والعوازل','التيار والمقاومة','دوائر التيار المستمر','المجالات المغناطيسية','مصادر المجال المغناطيسي','قانون فاراداي','الحث الذاتي','دوائر التيار المتردد'];
 const sections=['3, 4, 5, 6','2, 3, 4','1, 2, 3, 6','1, 2, 3, 4, 5','1, 2, 4, 6','1, 2, 3','1, 2, 3, 4','1, 2, 3, 4, 5','1, 2','1, 3','1–7'];
-const navigation={home:'الرئيسية',exams:'الاختبارات',slides:'السلايدات',sabr:'سبر',sim:'المحاكي',lab:'المختبر',laws:'القوانين'};
+const navigation={home:'الرئيسية',exams:'الاختبارات',slides:'السلايدات',summary:'الملخص',sabr:'سبر',sim:'المحاكي',lab:'المختبر',laws:'القوانين'};
 const examGroups={mid1:'النصفي الأول',mid2:'النصفي الثاني',final:'النهائي'};
 const read=(item,page=1)=>'#read/'+files.indexOf(item)+'/'+page;
 const pdf=(file,page=1)=>read(files.find(f=>f.file==='pdf/'+file+'.pdf'),page);
@@ -298,6 +298,7 @@ function route(){
  case 'exam':if(examGroups[files[param]?.group])return startPaper(files[param],+page||1);break;
  case 'exams':return exams(param);
  case 'slides':return slides();
+ case 'summary':return openSummary(root,param,names);
  case 'sabr':return bank();
  case 'sim':return startSimulator(root,+param);
  case 'circuit':return openCircuit(root);
