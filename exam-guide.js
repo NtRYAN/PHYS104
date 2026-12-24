@@ -362,7 +362,7 @@ const lessons={
 };
 window.examExplanation=(q,choice,key,letters)=>{
  const id=q.scan?.split('/').pop().replace('.webp','')||q.id;
- const info=lessons[id]||q.guide;
+ const info=q.guide||lessons[id];
  const solution=q.explanation||q.why||window.solutions?.[q.id];
  if(!info&&!solution)return '';
  const step=(title,body)=>body?'<section class="examStep"><h4>'+title+'</h4><div class="stepText">'+body.replace(/\$([^$]+)\$/g,(m,t)=>t.length>23||t.includes("=")&&t.length>13?'<span class="eqLine">'+m+'</span>':m)+'</div></section>':'';
@@ -370,7 +370,7 @@ window.examExplanation=(q,choice,key,letters)=>{
  const note=choice!=null&&choice!==key?notes[choice]?.trim():null;
  const result=key==null?'':letters[key]+(q.options?.[key]&&q.options[key]!==letters[key]?' · '+q.options[key]:'');
  return step('المطلوب',goal)+step('المعطيات',given)+step('القانون والفكرة',law)+
-        step('الحل خطوة بخطوة',work||solution)+step('راجع اختيارك',note)+
+        step('التعويض والحل خطوة بخطوة',work||solution)+step('سبب الخطأ في اختيارك',note)+
         step('الإجابة الصحيحة',result?'<bdi dir="ltr">'+result+'</bdi>':'');
 };
 
