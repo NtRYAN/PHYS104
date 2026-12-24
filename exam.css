@@ -58,7 +58,7 @@
 .sourceQuiz .answers{grid-template-columns:minmax(0,1fr);gap:10px;margin:20px 0}
 .sourceQuiz .answers button{justify-content:flex-start;min-height:54px;padding:12px 16px;gap:14px;font-family:inherit;font-size:16px;line-height:1.55;font-weight:600;overflow-wrap:anywhere}
 .sourceQuiz .answers button b{display:grid;flex:none;min-width:32px;height:32px}
-.sourceQuiz .answers button span{min-width:0;overflow:auto;text-align:start}
+.sourceQuiz .answers button>span{flex:1 1 auto;min-width:0;text-align:start}
 .sourceQuiz .answers button:after{margin-left:auto}
 .sourceQuiz .answers:not(:has(span)){grid-template-columns:repeat(4,minmax(0,1fr))}
 .sourceQuiz .answers:not(:has(span)) button{justify-content:center;padding:8px}
@@ -73,21 +73,21 @@
 .reviewItem .sheet{margin-top:16px}
 .reviewItem .sheet img,.reviewItem .paper{max-width:100%;height:auto}
 .reviewChoices{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.reviewChoices span{background:var(--surface-alt);padding:9px 15px;border-radius:14px;max-width:100%}
-.reviewChoices span+span,.reviewItem[data-result=right]>.row b{color:#78efb4}
-.reviewItem[data-result=wrong]>.row b,.reviewItem[data-result=wrong] .reviewChoices span:first-child{color:#ffa6ad}
-.bright .reviewChoices span+span,.bright .reviewItem[data-result=right]>.row b{color:#116339}
-.bright .reviewItem[data-result=wrong]>.row b,.bright .reviewItem[data-result=wrong] .reviewChoices span:first-child{color:#a12837}
+.reviewChoices>span{background:var(--surface-alt);padding:9px 15px;border-radius:14px;max-width:100%}
+.reviewChoices>span+span,.reviewItem[data-result=right]>.row b{color:#78efb4}
+.reviewItem[data-result=wrong]>.row b,.reviewItem[data-result=wrong] .reviewChoices>span:first-child{color:#ffa6ad}
+.bright .reviewChoices>span+span,.bright .reviewItem[data-result=right]>.row b{color:#116339}
+.bright .reviewItem[data-result=wrong]>.row b,.bright .reviewItem[data-result=wrong] .reviewChoices>span:first-child{color:#a12837}
 .reviewWhy{line-height:1.9;margin:18px 0 0;overflow-x:auto}
 .reviewFilters [aria-pressed=true]{outline:2px solid var(--violet);background:#9d8df129}
 .paperResults .reviewFilters{gap:10px;flex-wrap:wrap}
-.paperResults .reviewItem,.paperResults .sheet,.paperResults .reviewChoices span{min-width:0;max-width:100%;overflow-x:auto}
+.paperResults .reviewItem,.paperResults .sheet,.paperResults .reviewChoices>span{min-width:0;max-width:100%;overflow-x:auto}
 .paperResults .row,.paperResults .tools{flex-wrap:wrap}
 .paperResults .reviewChoices bdi{overflow-wrap:anywhere}
 .paperResults .reviewWhy{direction:ltr;text-align:right;unicode-bidi:plaintext}
 
 .sourceQuiz .answers:has(.katex) button>span{padding-block:6px}
-.sourceQuiz .answers button .katex span{overflow:visible}
+.sourceQuiz .answers button:has(.katex){overflow:visible;min-width:0}
 @media(max-width:700px){
  .sourceQuiz .answers:has(button>span){grid-template-columns:minmax(0,1fr)}
  .sourceQuiz .answers:has(button>span) button{justify-content:flex-start;padding:10px 14px;gap:12px}
