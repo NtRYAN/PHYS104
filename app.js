@@ -61,12 +61,17 @@ function home(){
 const recentPapers={mid112:past4,mid113:past1,mid29:past2,final7:past3};
 const stem=f=>f.file.slice(4,-4);
 const examLink=(f,p=1)=>'#exam/'+files.indexOf(f)+'/'+p;
+function paperRows(file,page){
+ const rows=examCrops[file+'_'+page];
+ // The second crop is the option strip of Q1, now included in the first card.
+ return file==='final6'?rows?.filter(([pg,j])=>pg!==1||j!==1):rows;
+}
 function startPaper(f,p){
  const file=stem(f),year=years[f.file]?.find(v=>v.page===p);
  const name=year?.name||f.name.replace(/^481$/,'1448-1');
  const tag=({mid1:'M1',mid2:'M2',final:'F'})[f.group]+' - '+name.replace(/14(\d\d)/g,'$1').replace(/ هـ · الفصل (الأول|الثاني|الثالث)/,(_,n)=>' - '+(['الأول','الثاني','الثالث'].indexOf(n)+1));
  const title=examGroups[f.group]+' · '+(recentPapers[file]?(['final7','mid112'].includes(file)?'1447-2':'1448-1'):name);
- const rows=examCrops[file+'_'+p];
+ const rows=paperRows(file,p);
  const items=recentPapers[file]||rows?.map(([page,j],i)=>({
   id:'scan-'+file+'-'+page+'-'+j,tag,page,source:f.file,context:rows.slice(Math.max(0,i-6),i).map(([pg,k])=>'archive/'+file+'_'+pg+'_'+k+'.webp'),scan:'archive/'+file+'_'+page+'_'+j+'.webp'
  }));
@@ -139,7 +144,7 @@ function exams(group='mid1'){
  function render(){
  const query=$('.field').value.trim().replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n));
  const list=(rows,title)=>{const matches=rows.filter(r=>r.name.replace(/\s/g,'').includes(query.replace(/\s/g,'')));
- return matches.length?`<h2 class="group">${title}</h2><div class="grid">${matches.map(r=>`<article class="panel paperLink"><a href="${examLink(r.item,r.page)}"><div class="row"><span class="chapter">${icon('exam')} ${examGroups[group]}</span>${icon('open')}</div><h3 class="group" dir="auto">${r.name}</h3><span class="muted">${(recentPapers[stem(r.item)]||examCrops[stem(r.item)+"_"+r.page])?.length} سؤال · ${gradingHint(stem(r.item),r.page)}</span></a></article>`).join('')}</div>`:''};
+ return matches.length?`<h2 class="group">${title}</h2><div class="grid">${matches.map(r=>`<article class="panel paperLink"><a href="${examLink(r.item,r.page)}"><div class="row"><span class="chapter">${icon('exam')} ${examGroups[group]}</span>${icon('open')}</div><h3 class="group" dir="auto">${r.name}</h3><span class="muted">${(recentPapers[stem(r.item)]||paperRows(stem(r.item),r.page))?.length} سؤال · ${gradingHint(stem(r.item),r.page)}</span></a></article>`).join('')}</div>`:''};
  $('.list').innerHTML=list(recent,'ملفات الربيدة')+list(archived,'أرشيف التجميعات')||'ما لقينا اختبارًا بهذه السنة.';
  }
  $('.field').oninput=render;render();
@@ -197,9 +202,9 @@ function correct(q){
  return Number.isInteger(index)&&index>=0&&index<(q.options?.length||4)?index:null;
 }
 function gradingHint(file,page){
- const rows=recentPapers[file]||examCrops[file+'_'+page]||[];
+ const rows=recentPapers[file]||paperRows(file,page)||[];
  const count=rows.filter(row=>Number.isInteger(correct(Array.isArray(row)?window.examCards[file+'_'+row.join('_')]||{}:row))).length;
- if(file==='final5'&&count===rows.length)return 'تصحيح وشرح · مفتاح مستنتج من الحل';
+ if(count&&count===rows.length&&rows.every(row=>Array.isArray(row)&&window.examCards[file+'_'+row.join('_')]?.derived))return 'تصحيح وشرح · مفتاح مستنتج من الحل';
  return !count?'لا يوجد مفتاح لهذا النموذج · تُحفظ إجاباتك دون درجة':count<rows.length?'تصحيح جزئي · '+count+' من '+rows.length:'تصحيح آلي';
 }
 const finishLabel='إنهاء الاختبار وإظهار النتيجة';
