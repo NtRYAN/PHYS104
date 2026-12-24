@@ -178,11 +178,13 @@ function quiz(state){
  const count=answers.filter(v=>v!=null).length;
  const explanation=(q.explanation||q.why||window.solutions?.[q.id]||'').replaceAll('\n','<br>');
  const flags=state.flags??={};
+ if(practiceView(state,q))save('current',state);
 
  const prev=sourceQuiz?null:sabr.filter(s=>s.chapter===q.chapter&&s.page<q.page&&s.tag===q.tag).at(-1);
  root.innerHTML=`<section class="quiz ${sourceQuiz?'sourceQuiz':''}"><div class="row"><button id="exit" class="chip">→ حفظ وخروج</button><h2>${title.replace(/\d{4}-\d/g,n=>`<bdi>${n}</bdi>`)}</h2><span dir="ltr" id="elapsed"></span></div>
  <div class="panel"><div class="row"><span>السؤال ${position+1} من ${questions.length}</span>${sourceQuiz?`<button id="flag" class="chip" aria-pressed="${!!flags[position]}">⚑ ${flags[position]?'محدّد للمراجعة':'حدّد للمراجعة'}</button>`:''}
  ${q.scan?'':`<span class="chapter">CH ${q.chapter} ${q.adaptive?(q.category==="conceptual"?"· مفاهيمي":"· حسابي"):""} ${!sourceQuiz&&q.tag?'· '+q.tag:''}</span>`}</div>
+ ${q.reason_selected?'<div class="muted">اختيار تنبؤي · '+q.reason_selected+'</div>':''}
  ${sourceQuiz?paperCard(q,position):q.image?`<div class="question">${prev?`<details ${q.id.startsWith('past3-')?'open':''}><summary class="muted">عرض السؤال السابق في المصدر</summary><img class="paper" src="${prev.image}" alt="المعطيات السابقة"></details>`:''}<img class="paper" src="${q.image}" alt="سؤال ${position+1} من ${title}"></div>`:`<div class="question" dir="ltr">${q.text}</div>${q.diagram||''}`}
  <div class="answers" dir="ltr">${(q.options||letters.slice(0,4)).map((opt,i)=>`<button aria-label="${letters[i]}" ${q.options?`aria-describedby="option-${i}"`:''} aria-pressed="${choice===i}" data-option="${i}" class="${answered&&graded?(mark(q,i)?'right':i===choice?'wrong':''):''}"><b>${letters[i]}</b>${q.options?`<span id="option-${i}" dir="auto">${q.solutionSteps?tutorValue(opt):opt}</span>`:""}</button>`).join('')}</div>
  ${!graded?`<div class="muted">تدريب بدون تصحيح آلي · ${count} من ${questions.length} إجابات محفوظة</div>
@@ -214,6 +216,7 @@ function quiz(state){
  save('current',state);
  }
  function go(i){
+ stopPracticeClock();
  state.position=i;
  persist();quiz(state);scrollTo(0,0);
  }
@@ -225,7 +228,7 @@ function quiz(state){
  persist();quiz(state);
  $('.explain')?.scrollIntoView({block:q.solutionSteps?'start':'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
  });
- $('#exit').onclick=()=>{persist();location.hash='history'};
+ $('#exit').onclick=()=>{stopPracticeClock();persist();location.hash='history'};
  $('#prev').onclick=()=>go(position-1);
  $('#next').onclick=()=>position===questions.length-1?finish():go(position+1);
  $('#end').onclick=finish;
@@ -281,6 +284,7 @@ function records(){
  $('#retry').onclick=()=>runQuiz('مراجعة الأخطاء',errors);
 }
 function route(){
+ stopPracticeClock();
  clearInterval(timer);
  const [id,param,page]=location.hash.slice(1).split('/');
  root.className='wrap';

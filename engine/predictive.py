@@ -30,9 +30,16 @@ def predict_next_concept(user_history, available_concepts):
     score,_,cid,why=max(ranked)
     return cid,why,score
 
-def predict_and_generate_concept(chapter_id,user_history):
+def predict_and_generate_concept(chapter_id,user_history,*,slot_angle=None):
     h=dict(user_history)
     ids=[k for k in MODELS if k.startswith(str(chapter_id)+'.')]
+    if slot_angle is not None:
+        if slot_angle not in ANGLES: raise ValueError('invalid slot angle')
+        records=h.get('records',{})
+        eligible=[k for k in ids if k!=h.get('last') and
+                  records.get(k,{}).get('last_angle_used')!=slot_angle]
+        fresh=[k for k in eligible if slot_angle not in records.get(k,{}).get('cycle',[])]
+        ids=fresh or eligible or ids
     cid,why,score=predict_next_concept(h,ids)
     records=h['records']=dict(h.get('records',{}))
     s=dict(attempts=0,correct=0,avg_time=0,correct_time=0,last_seen_timestamp=0)
@@ -42,6 +49,9 @@ def predict_and_generate_concept(chapter_id,user_history):
     if not pool:
         pool=[a for a in ANGLES if a!=previous]
         s['cycle']=[]
+    if slot_angle is not None:
+        pool=[slot_angle]
+        if slot_angle in s.get('cycle',[]): s['cycle']=[]
     seen=set(h.get('seen',[]))
     prompts=set(h.get('prompts',[]))
     for _ in range(128):
@@ -59,6 +69,27 @@ def predict_and_generate_concept(chapter_id,user_history):
     counts[cid]=counts.get(cid,0)+1
     h.update(last=cid,seen=[*h.get('seen',[]),sig],prompts=[*h.get('prompts',[]),prompt],counts=counts,pending=[sig,q['answer']])
     return dict(question=q,reason_selected=why,priority=score,user_history=h)
+
+def fill_exam(exam, user_history):
+    """Honor the assembled chapter, category, angle and answer slots exactly."""
+    from conceptual import ANGLES as legacy
+    angles=dict(zip(legacy,ANGLES))
+    h=dict(user_history)
+    for i,slot in enumerate(exam['questions']):
+        if slot['category']!='conceptual': continue
+        prediction=predict_and_generate_concept(slot['chapter'],h,
+            slot_angle=angles[slot['archetype']])
+        h=prediction['user_history']
+        q=prediction['question']
+        old,new=q['answer'],slot['answer']
+        for items in (q['options'],q['solutionSteps']['feedback']):
+            items[old],items[new]=items[new],items[old]
+        q.update(answer=new,adaptive=True,archetype=slot['archetype'],
+                 reason_selected=prediction['reason_selected'])
+        exam['questions'][i]=q
+    # Reserve signatures only. Quiz navigation records actual views, not unseen slots.
+    exam['reservations']={k:h[k] for k in ('seen','prompts') if k in h}
+    return exam
 
 def record_answer(user_history,signature,choice,elapsed):
     h=dict(user_history)

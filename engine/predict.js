@@ -2,7 +2,7 @@
  const key='phys104.predict.v1';
  let worker;
  async function ask(action,args){
-   worker ||= new Worker('engine/worker.js?v=21');
+   worker ||= new Worker('engine/worker.js?v=22');
    const h=JSON.parse(sessionStorage.getItem(key)||'{}');
    h.records=JSON.parse(localStorage.getItem(key)||'{}');
    const result=await new Promise((resolve,reject)=>{

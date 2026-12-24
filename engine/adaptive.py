@@ -41,7 +41,7 @@ def geometry(ch,k):
 def oldest(items,history,rng):
     return max(rng.sample(items,len(items)),key=lambda x:history[::-1].index(x) if x in history else 999)
 
-def generate(ch,size,memory=None,seed=None,mode='balanced',performance=None):
+def generate(ch,size,memory=None,seed=None,mode='balanced',performance=None,user_history=None):
     if ch not in [0,*PLAN] or not 1<=size<=100 or mode not in ('balanced','numerical','conceptual'):raise ValueError('Invalid exam settings')
     rng=random.Random(seed)
     memory={} if memory is None else memory
@@ -107,8 +107,11 @@ def generate(ch,size,memory=None,seed=None,mode='balanced',performance=None):
         for items in (q['options'],q['solutionSteps']['feedback']):
             items[old],items[slot]=items[slot],items[old]
         q['answer']=slot
-    return dict(questions=result,memory=memory)
+    exam=dict(questions=result,memory=memory)
+    if user_history is not None and mode!='numerical':
+        from predictive import fill_exam
+        return fill_exam(exam,user_history)
+    return exam
 
 if __name__=='__main__':
     print(json.dumps(generate(int(sys.argv[1]),int(sys.argv[2]),mode=sys.argv[3] if len(sys.argv)>3 else 'balanced'),ensure_ascii=False))
-

@@ -2677,7 +2677,7 @@ window.startSimulator = function(root, chapter) {
     <button type="button" data-mode="balanced" aria-pressed="true">متوازن</button>
     <button type="button" data-mode="conceptual" aria-pressed="false">مفاهيمي</button>
     <button type="button" data-mode="numerical" aria-pressed="false">حسابي</button></fieldset>
-    <p id="modeHelp">نفس توزيع الفصول. تتقدّم الأفكار التي أخطأت فيها عند بدء دورة جديدة.</p>
+    <p id="modeHelp">يختار المحرك المفاهيم حسب أدائك عند بدء الاختبار، مع الحفاظ على توزيع الفصول والأسئلة الحسابية والمفاهيمية.</p>
     <fieldset><legend>عدد الأسئلة</legend>${[5,10,15,20,30].map(n=>`<button type="button" data-total="${n}" aria-pressed="${n===size}">${n}</button>`).join('')}</fieldset>
     <button type="button" class="sim-start">ابدأ المحاكاة ←</button>
     <p role="status"></p>
@@ -2698,7 +2698,7 @@ window.startSimulator = function(root, chapter) {
   modes.forEach(btn=>btn.onclick=()=>{
     mode=btn.dataset.mode;
     modes.forEach(el=>el.setAttribute('aria-pressed',String(btn===el)));
-    root.querySelector('#modeHelp').textContent=mode==='balanced'?initial:mode==='conceptual'?'رتّب الحالات، واقرأ الرسم، واختبر التناسب والاتجاه والحالات الحدّية.':'مسائل مباشرة وعكسية ومسائل تجمع قانونين، مع التعويض وتحويل الوحدات.';
+    root.querySelector('#modeHelp').textContent=mode==='balanced'?initial:mode==='conceptual'?'يختار المحرك أسئلة مفاهيمية حسب أخطائك ووقت إجابتك والمفاهيم التي تحتاج إلى مراجعة.':'مسائل مباشرة وعكسية ومسائل تجمع قانونين، مع التعويض وتحويل الوحدات.';
   });
   const buttons = root.querySelectorAll('[data-total]');
   for (const button of buttons) button.onclick = () => {
@@ -2786,4 +2786,3 @@ function illustration(model, vars) {
   return `<label class="sim-visual"><input type="checkbox" checked><span>الحركة</span><svg role="img" aria-label="رسم توضيحي لمفهوم ${topics[model.chapter]}" viewBox="0 0 400 160" stroke-width="1.8" stroke-linecap="round" fill="none">${art}</svg></label>`;
 }
 })();
-
