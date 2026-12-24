@@ -139,7 +139,7 @@ function exams(group='mid1'){
  function render(){
  const query=$('.field').value.trim().replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n));
  const list=(rows,title)=>{const matches=rows.filter(r=>r.name.replace(/\s/g,'').includes(query.replace(/\s/g,'')));
- return matches.length?`<h2 class="group">${title}</h2><div class="grid">${matches.map(r=>`<article class="panel paperLink"><a href="${examLink(r.item,r.page)}"><div class="row"><span class="chapter">${icon('exam')} ${examGroups[group]}</span>${icon('open')}</div><h3 class="group" dir="auto">${r.name}</h3><span class="muted">${(recentPapers[stem(r.item)]||examCrops[stem(r.item)+"_"+r.page])?.length} سؤال · ${recentPapers[stem(r.item)]?"تصحيح وشرح":"تدريب"}</span></a></article>`).join('')}</div>`:''};
+ return matches.length?`<h2 class="group">${title}</h2><div class="grid">${matches.map(r=>`<article class="panel paperLink"><a href="${examLink(r.item,r.page)}"><div class="row"><span class="chapter">${icon('exam')} ${examGroups[group]}</span>${icon('open')}</div><h3 class="group" dir="auto">${r.name}</h3><span class="muted">${(recentPapers[stem(r.item)]||examCrops[stem(r.item)+"_"+r.page])?.length} سؤال · ${gradingHint(stem(r.item),r.page)}</span></a></article>`).join('')}</div>`:''};
  $('.list').innerHTML=list(recent,'ملفات الربيدة')+list(archived,'أرشيف التجميعات')||'ما لقينا اختبارًا بهذه السنة.';
  }
  $('.field').oninput=render;render();
@@ -191,7 +191,18 @@ function lab(chapter){
 }
 const corrections={'sabr-22-61':1,'sabr-24-48':3,'sabr-24-25':0};
 const letters=['A','B','C','D','E'];
-const correct=q=>corrections[q.id]??q.answer;
+function correct(q){
+ const raw=corrections[q.id]??q.correct_answer??q.answer;
+ const index=typeof raw==='string'?letters.indexOf(raw.trim().toUpperCase()):raw;
+ return Number.isInteger(index)&&index>=0&&index<(q.options?.length||4)?index:null;
+}
+function gradingHint(file,page){
+ const rows=recentPapers[file]||examCrops[file+'_'+page]||[];
+ const count=rows.filter(row=>Number.isInteger(correct(Array.isArray(row)?window.examCards[file+'_'+row.join('_')]||{}:row))).length;
+ if(file==='final5'&&count===rows.length)return 'تصحيح وشرح · مفتاح مستنتج من الحل';
+ return !count?'لا يوجد مفتاح لهذا النموذج · تُحفظ إجاباتك دون درجة':count<rows.length?'تصحيح جزئي · '+count+' من '+rows.length:'تصحيح آلي';
+}
+const finishLabel='إنهاء الاختبار وإظهار النتيجة';
 const accepted={'sabr-24-25':[0,1],'sabr-24-59':[2,3],'sabr-24-70':[2,3]};
 const mark=(q,n)=>accepted[q.id]?.includes(n)??(n===correct(q));
 function examRows(state){
@@ -209,15 +220,23 @@ function submitPaper(state,title){
    if(status==='right')delete mistakes[q.id];
    else mistakes[q.id]=state.questions[i];
  }
+ const attemptId=crypto.randomUUID();
+ const result={attemptId,status:'completed',title,score:scored.length?scored.filter(r=>r.status==='right').length:null,total:scored.length,seconds:Math.floor(state.seconds),date:new Date().toLocaleDateString('ar-SA')};
+ const snapshot={...result,answers:state.answers,flags:state.flags,questions:state.questions.map(({context,...q})=>q)};
+ save('lastPaper',snapshot);
  save('current',null);
- save('lastPaper',{...state,title});
  save('mistakes',mistakes);
- const entry={title,total:scored.length,score:scored.filter(r=>r.status==='right').length,date:new Date().toLocaleDateString('ar-SA'),seconds:state.seconds};
+ const known=new Set(Object.values(recentPapers).flat().map(q=>q.id));
+ const entry={...snapshot,questions:snapshot.questions.map(q=>known.has(q.id)?q.id:q)};
  save('history',[entry,...load('history',[])].slice(0,100));
  location.replace('#results');
 }
-function paperResults(){
- const state=load('lastPaper',null);
+function paperResults(id){
+ const state=id?load('history',[]).find(h=>h.attemptId===id):load('lastPaper',null);
+ if(state){
+  const known=new Map(Object.values(recentPapers).flat().map(q=>[q.id,q]));
+  state.questions=state.questions.map(q=>typeof q==='string'?known.get(q):q);
+ }
  if(!state)return location.replace('#history');
  const rows=examRows(state);
  const labels={wrong:'إجابة خاطئة',skipped:'بدون إجابة',manual:'مراجعة يدوية',right:'إجابة صحيحة'};
@@ -227,19 +246,26 @@ function paperResults(){
  function review({q,i,key,choice,status}){
    const why=q.explanation||q.why||window.solutions?.[q.id];
    const source=q.original||(q.source&&q.source+'#page='+q.page)||q.scan;
-   return `<article class="panel reviewItem" data-result="${status}" data-number="${i+1}">
+   return `<article class="panel reviewItem" data-result="${status}" data-number="${i+1}" tabindex="-1">
    <div class="row"><strong>السؤال ${i+1} ${state.flags?.[i]?'⚑':''}</strong><b>${labels[status]}</b></div>
    <div class="reviewChoices"><span>إجابتك · ${option(q,choice)}</span>
    ${status==='manual'?'<span>لا يتوفر مفتاح تصحيح</span>':status==='right'?'':'<span>الصحيحة · '+option(q,key)+'</span>'}</div>
    ${paperCard(q,i)}
+   <div class="reviewOptions" dir="ltr">${(q.options||letters.slice(0,4)).map((v,j)=>`<div class="${j===key?'model':j===choice&&key!=null?'miss':''}"><b>${letters[j]}</b> ${v===letters[j]?'':v} <small dir="rtl">${j===choice?'اختيارك ':''}${j===key?'✓ الإجابة الصحيحة':''}</small></div>`).join('')}</div>
+   <button class="chip returnScore">العودة إلى النتيجة النهائية ↑</button>
+   ${why||q.solutionPic?'<details class="modelSteps"><summary class="chip">إظهار الشرح</summary>':''}
    ${why?'<div class="reviewWhy">'+why.replaceAll('\n','<br>')+'</div>':''}
    ${q.solutionPic?'<img loading="lazy" class="paper" src="'+q.solutionPic+'" alt="خطوات الحل">':''}
+   ${why||q.solutionPic?'</details>':''}
    ${source||q.url?'<div class="tools group">'+(source?'<a class="chip" target="_blank" rel="noopener" href="'+source+'">المصدر ↗</a>':'')+(q.url?'<a class="chip" target="_blank" rel="noopener" href="'+q.url+'">شرح السؤال ↗</a>':'')+'</div>':''}
    </article>`;
  }
  const ordered=Object.keys(labels).flatMap(k=>rows.filter(r=>r.status===k));
  root.innerHTML=`<section class="quiz sourceQuiz paperResults">
  <div class="panel"><div class="row"><h2>نتيجة ${state.title}</h2><strong class="reviewScore" dir="ltr">${total?counts.right+' / '+total:'—'}</strong></div>
+ ${rows.some(r=>r.q.derived)?'<p class="muted">مفتاح التصحيح مستنتج من حل المسائل، وليس مفتاحًا رسميًا.</p>':' '}
+ <p>الوقت المستغرق · ${Math.floor(state.seconds/60)} د ${Math.floor(state.seconds%60)} ث</p>
+ <div class="tools group" dir="ltr">${rows.map(r=>`<button class="counter ${r.status}" data-review="${r.i+1}">${r.i+1}</button>`).join('')}</div>
  <p>${counts.right} صحيحة · ${counts.wrong} خاطئة · ${counts.skipped} متروكة${counts.manual?' · '+counts.manual+' للمراجعة اليدوية':''}</p>
  ${counts.manual?'<p class="muted">الأسئلة بلا مفتاح تصحيح مستبعدة من الدرجة.</p>':''}
  <div class="tools">${link('#exams','الاختبارات')}${link('#history','السجل وبنك الأخطاء')}<button class="chip" id="retryPaper">إعادة الاختبار</button></div></div>
@@ -250,6 +276,12 @@ function paperResults(){
    filters.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
    root.querySelectorAll('[data-result]').forEach(card=>card.hidden=btn.dataset.show!=='all'&&card.dataset.result!==btn.dataset.show);
  });
+ root.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{
+  const card=root.querySelector('[data-number="'+b.dataset.review+'"]');
+  if(card.hidden)root.querySelector('[data-show="all"]').click();
+  card.focus({preventScroll:true});card.scrollIntoView({block:'start'});
+ });
+ root.querySelectorAll('.returnScore').forEach(b=>b.onclick=()=>{scrollTo(0,0);root.querySelector('[data-review]').focus({preventScroll:true})});
  $('#retryPaper').onclick=()=>runQuiz(state.title,state.questions);
  math();
 }
@@ -277,8 +309,9 @@ function quiz(state){
  ${answered?`<div class="explain">تم حفظ إجابتك · ${letters[choice]}<p>يمكنك فتح الملف الكامل بعد الإجابة عن جميع الأسئلة.</p></div>`:''}`:answered?`<div class="explain"><strong>${mark(q,choice)?'إجابة صحيحة':'الإجابة الصحيحة '+(accepted[q.id]||[correct(q)]).map(i=>letters[i]).join(' أو ')}</strong>${q.id.startsWith('sim-')&&q.explanation?solutionView(q,choice):`<p>${explanation}</p>`}
  ${q.solutionPic?`<details class="solution"><summary>خطوات الحل من ملف الاختبار</summary><img src="${q.solutionPic}" alt="خطوات الحل"></details>`:''}
  <div class="tools">${q.scan?'':'<button class="chip" id="tryLab">تجربة الفصل</button>'}${q.url?`<a class="chip" target="_blank" rel="noopener" href="${q.url}">شرح السؤال ↗</a>`:''}${!sourceQuiz&&q.page?link(pdf('sabr'+q.chapter,q.page+(q.solution?1:0)),q.solution?'الحل الأصلي':'صفحة المصدر'):''}</div></div>`:''}
- <div class="row qnav"><button class="chip" id="prev" ${position?'':'disabled'}>${sourceQuiz?'→ السؤال السابق':'السابق'}</button>${sourceQuiz?'<small class="shortcuts muted">A–D للاختيار · ← → للتنقل · F للتحديد</small>':'<button class="chip" id="end">'}${sourceQuiz?'':`إنهاء (${count}/${questions.length})</button>`}<button class="pill primary" id="next">${position+1===questions.length?deferred?'تسليم الاختبار':'النتيجة':sourceQuiz?'السؤال التالي ←':'التالي ←'}</button></div>
- </div>${sourceQuiz?`<div class="tools"><button id="end" class="chip">${deferred?'إنهاء الاختبار':'إنهاء'} (${count}/${questions.length})</button>${!deferred&&answered&&q.scan&&!graded&&q.pic?`<details class="context"><summary class="chip">صورة السؤال قبل التنظيف</summary><img src="${q.scan}" alt="صورة المصدر للمراجعة"></details>`:""}${!deferred&&count===questions.length&&q.scan?`<a class="chip" target="_blank" rel="noopener" href="${q.source}#page=${q.page}">المصدر · ص ${q.page} ↗</a>`:''}${q.context?.length?`<details class="context"><summary class="chip">معطيات الأسئلة السابقة</summary>${[...q.context].reverse().map((src,i)=>paperCard(questionView(questions[position-i-1]),position-i-1)).join("")}</details>`:""}${!deferred&&answered&&q.original?`<a class="chip" href="${q.original}" target="_blank" rel="noopener">صورة السؤال الأصلية ↗</a>`:''}</div>`:''}${renderScratchpadHtml(q.id)}<div class="tools group" dir="ltr">${questions.map((v,i)=>`<button class="counter ${i===position?'current ':''}${flags[i]?'flagged ':''}${answers[i]==null?'':deferred||!Number.isInteger(correct(questionView(v)))?'selected':mark(questionView(v),answers[i])?'right':'wrong'}" data-go="${i}">${i+1}</button>`).join('')}</div></section>`;
+ ${deferred?'<button id="reviewBefore" class="chip">مراجعة الإجابات</button>':''}
+ <div class="row qnav"><button class="chip" id="prev" ${position?'':'disabled'}>${sourceQuiz?'→ السؤال السابق':'السابق'}</button>${sourceQuiz?'<small class="shortcuts muted">A–D للاختيار · ← → للتنقل · F للتحديد</small>':'<button class="chip" id="end">'}${sourceQuiz?'':`إنهاء (${count}/${questions.length})</button>`}<button class="pill primary" id="next">${position+1===questions.length?deferred?finishLabel:'النتيجة':sourceQuiz?'السؤال التالي ←':'التالي ←'}</button></div>
+ </div>${sourceQuiz?`<div class="tools"><button id="end" class="chip">${deferred?finishLabel:'إنهاء'} (${count}/${questions.length})</button>${!deferred&&answered&&q.scan&&!graded&&q.pic?`<details class="context"><summary class="chip">صورة السؤال قبل التنظيف</summary><img src="${q.scan}" alt="صورة المصدر للمراجعة"></details>`:""}${!deferred&&count===questions.length&&q.scan?`<a class="chip" target="_blank" rel="noopener" href="${q.source}#page=${q.page}">المصدر · ص ${q.page} ↗</a>`:''}${q.context?.length?`<details class="context"><summary class="chip">معطيات الأسئلة السابقة</summary>${[...q.context].reverse().map((src,i)=>paperCard(questionView(questions[position-i-1]),position-i-1)).join("")}</details>`:""}${!deferred&&answered&&q.original?`<a class="chip" href="${q.original}" target="_blank" rel="noopener">صورة السؤال الأصلية ↗</a>`:''}</div>`:''}${renderScratchpadHtml(q.id)}<div class="tools group" dir="ltr">${questions.map((v,i)=>`<button class="counter ${i===position?'current ':''}${flags[i]?'flagged ':''}${answers[i]==null?'':deferred||!Number.isInteger(correct(questionView(v)))?'selected':mark(questionView(v),answers[i])?'right':'wrong'}" data-go="${i}">${i+1}</button>`).join('')}</div></section>`;
  bindScratchpad(q.id);
  math();
  if(!deferred&&answered&&q.solutionSteps){fitTutor();document.fonts.ready.then(fitTutor)}
@@ -318,6 +351,17 @@ function quiz(state){
  $('#prev').onclick=()=>go(position-1);
  $('#next').onclick=()=>position===questions.length-1?finish():go(position+1);
  $('#end').onclick=finish;
+ if(deferred)$('#reviewBefore').onclick=()=>{
+  persist();
+  root.innerHTML=`<section class="quiz panel"><h2>مراجعة الإجابات</h2><p>${count} من ${questions.length} · يمكنك تعديل اختيارك قبل التسليم</p>
+  <div class="tools group" dir="ltr">${questions.map((_,i)=>`<button class="chip" data-check="${i}">${i+1} · ${letters[answers[i]]||'—'} ${flags[i]?'⚑':''}</button>`).join('')}</div>
+  <div class="tools group"><button class="pill primary" id="submitReview">${finishLabel}</button><button class="chip" id="resumeReview">عودة للأسئلة</button><button class="chip" id="saveReview">حفظ وخروج</button></div></section>`;
+  scrollTo(0,0);
+  root.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>go(+b.dataset.check));
+  $('#resumeReview').onclick=()=>quiz(state);
+  $('#submitReview').onclick=finish;
+  $('#saveReview').onclick=()=>{persist();location.hash='history'};
+ };
  function finish(){
  if(count<questions.length&&!confirm('باقي '+(questions.length-count)+' سؤال بدون إجابة. تنهي المحاولة؟'))return;
  clearInterval(timer);persist();
@@ -344,16 +388,16 @@ window.runQuiz=(title,questions)=>{
   drafts.unshift(last);
   save('drafts',drafts.slice(0,6));
  }
- save('current',{title,questions,answers:questions.map(()=>null),position:0,seconds:0});
+ save('current',{status:'in_progress',title,questions,answers:questions.map(()=>null),position:0,seconds:0});
  location.hash='quiz';
 };
 function records(){
- const drafts=load('drafts',[]);
- const current=load('current',null),errors=Object.values(load('mistakes',{})),history=load('history',[]);
+ const drafts=load('drafts',[]).filter(d=>d.status!=='completed');
+ const active=load('current',null),current=active?.status==='completed'?null:active,errors=Object.values(load('mistakes',{})),history=load('history',[]);
  root.innerHTML=heading('سجلّي')+`<div class="tools">${load('lastPaper',null)?link('#results','مراجعة آخر اختبار'):''}${current?link('#quiz','تابع '+current.title,'pill primary'):''}<button class="chip" id="retry" ${errors.length?'':'disabled'}>بنك الأخطاء · ${errors.length}</button></div>
  ${drafts.length?'<h3 class="group">محاولات معلّقة</h3>':''}
  <div class="tools">${drafts.map((d,i)=>`<button class="chip" data-draft="${i}">${d.title} · ${d.answers.filter(v=>v!==null).length}/${d.questions.length}</button>`).join('')}</div>
- <div class="list">${history.map(h=>`<div class="row entry"><div><h3>${h.title}</h3><span class="muted">${h.date} · ${Math.floor(h.seconds/60)} د ${Math.floor(h.seconds%60)} ث</span></div><b dir="ltr">${h.total?h.score+' / '+h.total:'—'}</b></div>`).join('')||'<p class="sub">تظهر هنا نتائج سبر والمحاكي بعد إنهاء المحاولة.</p>'}</div>`;
+ <div class="list">${history.map(h=>`<div class="row entry"><div><h3>${h.title}</h3><span class="muted">${h.date} · ${Math.floor(h.seconds/60)} د ${Math.floor(h.seconds%60)} ث</span></div><b dir="ltr">${h.total?h.score+' / '+h.total:'—'}</b>${h.status==='completed'&&h.questions?link('#results/'+h.attemptId,'عرض المراجعة والإجابات النموذجية','chip'):''}</div>`).join('')||'<p class="sub">تظهر هنا نتائج سبر والمحاكي بعد إنهاء المحاولة.</p>'}</div>`;
  root.querySelectorAll('[data-draft]').forEach(btn=>btn.onclick=()=>{
   const [draft]=drafts.splice(Number(btn.dataset.draft),1);
   if(current)drafts.unshift(current);
@@ -374,7 +418,7 @@ function route(){
  document.querySelectorAll('.bar a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+(id||'home')));
  switch(id){
  case 'exam':if(examGroups[files[param]?.group])return startPaper(files[param],+page||1);break;
- case 'results':return paperResults();
+ case 'results':return paperResults(param);
  case 'exams':return exams(param);
  case 'slides':return slides();
  case 'summary':return openSummary(root,param,names);
@@ -390,6 +434,7 @@ function route(){
  }if(files[param])return readPDF(root,files[param],+page||1);break;
  case 'quiz':{
  const state=load('current',null);
+ if(state?.status==='completed')return location.replace('#results');
  if(state)return quiz({...state,start:Date.now()});
  location.replace('#history');return;
  }

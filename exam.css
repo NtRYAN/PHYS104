@@ -103,3 +103,18 @@ dialog.examLens{width:min(96vw,1280px);max-width:96vw;padding:12px;border-radius
 .examLens>div{overflow:auto;max-height:72dvh;background:white;border-radius:10px;overscroll-behavior:contain}
 .examLens img{display:block;max-width:none!important;height:auto}
 .sourceQuiz .figureOnly img[src*="questions/review/"]{filter:grayscale(1) contrast(1.08) invert(1)}
+.paperResults .reviewItem{scroll-margin-top:120px}
+.reviewOptions{display:grid;gap:8px;margin-block:18px}
+.reviewOptions>div{padding:12px 16px;border-radius:14px;background:var(--surface-alt);overflow-wrap:anywhere}
+.reviewOptions b{margin-right:12px}
+.reviewOptions small{display:inline-block;margin-inline:8px}
+.reviewOptions .model,.paperResults .counter.right,.reviewItem[data-result=right] .reviewChoices>span,.reviewItem[data-result=wrong] .reviewChoices>span+span{color:#87f7c7;background:#14604455}
+.reviewOptions .miss,.paperResults .counter.wrong,.reviewItem[data-result=wrong] .reviewChoices>span:first-child{color:#ffacb5;background:#982c4150}
+[data-theme=light] .reviewOptions .model,[data-theme=light] .paperResults .counter.right,[data-theme=light] .reviewChoices>span+span,[data-theme=light] .reviewItem[data-result=right] .reviewChoices>span{color:#005339;background:#dcf9ed}
+[data-theme=light] .reviewOptions .miss,[data-theme=light] .paperResults .counter.wrong,[data-theme=light] .reviewItem[data-result=wrong] .reviewChoices>span:first-child{color:#8c1029;background:#ffe6eb}
+.modelSteps{margin-top:16px}
+.modelSteps summary{cursor:pointer;width:fit-content}
+.sourceQuiz .qnav:has(#next:last-child),.entry{flex-wrap:wrap}
+.sourceQuiz #next,#submitReview,#end{white-space:normal;height:auto;min-height:46px;max-width:100%}
+.sourceQuiz .figureOnly:has(img[src*="questions/typed/"]){background:white;padding:10px}
+.sourceQuiz .figureOnly img[src*="questions/typed/"]{filter:none;mix-blend-mode:normal}
