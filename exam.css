@@ -118,3 +118,17 @@ dialog.examLens{width:min(96vw,1280px);max-width:96vw;padding:12px;border-radius
 .sourceQuiz #next,#submitReview,#end{white-space:normal;height:auto;min-height:46px;max-width:100%}
 .sourceQuiz .figureOnly:has(img[src*="questions/typed/"]){background:white;padding:10px}
 .sourceQuiz .figureOnly img[src*="questions/typed/"]{filter:none;mix-blend-mode:normal}
+
+.sourceQuiz .row.qnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1.2vw,14px);align-items:stretch}
+.sourceQuiz .qnav button{min-width:0;white-space:normal;line-height:1.45;padding:10px 4px;justify-content:center;text-align:center;font-size:clamp(12px,3.4vw,16px)}
+.sourceQuiz .qnav #end{border:1px solid #aa95ff99;background:#9076ed2e;color:var(--text);font-weight:800}
+.sourceQuiz .qnav #end:hover{background:#957cff55}
+.sourceQuiz .qnav #end:focus-visible{outline:3px solid #9d8df1}
+.modelSteps{margin-block:16px}
+.modelSteps .reviewWhy{direction:rtl;overflow:visible}
+.examStep{padding:14px 16px;margin:10px 0;background:var(--surface-alt);border-radius:16px}
+.examStep h4{font-size:1em;color:var(--violet);margin:0 0 6px}
+.examStep .stepText{overflow-wrap:anywhere;min-width:0}
+.examStep .katex{display:inline-block;max-width:none;vertical-align:middle}
+.examStep .eqLine{display:block;direction:ltr;text-align:center;padding:8px 0}
+.examStep:last-child{border-inline-start:3px solid #62cc9c}

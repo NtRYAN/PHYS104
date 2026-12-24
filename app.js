@@ -236,6 +236,14 @@ function submitPaper(state,title){
  save('history',[entry,...load('history',[])].slice(0,100));
  location.replace('#results');
 }
+function fitExamMath(d){
+ for(const eq of d.querySelectorAll('.reviewWhy .katex')){
+  eq.style.fontSize='';
+  const width=eq.closest('.stepText,.reviewWhy').clientWidth;
+  if(width>0&&eq.offsetWidth>width-8)eq.style.fontSize=(parseFloat(getComputedStyle(eq).fontSize)*(width-8)/eq.offsetWidth)+'px';
+ }
+}
+window.addEventListener('resize',()=>root.querySelectorAll('.modelSteps[open]').forEach(fitExamMath));
 function paperResults(id){
  const state=id?load('history',[]).find(h=>h.attemptId===id):load('lastPaper',null);
  if(state){
@@ -249,20 +257,20 @@ function paperResults(id){
  const total=rows.length-counts.manual;
  const option=(q,i)=>i==null?'لم تُجب':`<bdi dir="ltr">${letters[i]}${q.options?.[i] && q.options[i]!==letters[i]?' · '+q.options[i]:''}</bdi>`;
  function review({q,i,key,choice,status}){
-   const why=q.explanation||q.why||window.solutions?.[q.id];
-   const source=q.original||(q.source&&q.source+'#page='+q.page)||q.scan;
+   const why=window.examExplanation(q,choice,key,letters);
    return `<article class="panel reviewItem" data-result="${status}" data-number="${i+1}" tabindex="-1">
    <div class="row"><strong>السؤال ${i+1} ${state.flags?.[i]?'⚑':''}</strong><b>${labels[status]}</b></div>
    <div class="reviewChoices"><span>إجابتك · ${option(q,choice)}</span>
    ${status==='manual'?'<span>لا يتوفر مفتاح تصحيح</span>':status==='right'?'':'<span>الصحيحة · '+option(q,key)+'</span>'}</div>
    ${paperCard(q,i)}
    <div class="reviewOptions" dir="ltr">${(q.options||letters.slice(0,4)).map((v,j)=>`<div class="${j===key?'model':j===choice&&key!=null?'miss':''}"><b>${letters[j]}</b> ${v===letters[j]?'':v} <small dir="rtl">${j===choice?'اختيارك ':''}${j===key?'✓ الإجابة الصحيحة':''}</small></div>`).join('')}</div>
-   <button class="chip returnScore">العودة إلى النتيجة النهائية ↑</button>
+
    ${why||q.solutionPic?'<details class="modelSteps"><summary class="chip">إظهار الشرح</summary>':''}
    ${why?'<div class="reviewWhy">'+why.replaceAll('\n','<br>')+'</div>':''}
    ${q.solutionPic?'<img loading="lazy" class="paper" src="'+q.solutionPic+'" alt="خطوات الحل">':''}
    ${why||q.solutionPic?'</details>':''}
-   ${source||q.url?'<div class="tools group">'+(source?'<a class="chip" target="_blank" rel="noopener" href="'+source+'">المصدر ↗</a>':'')+(q.url?'<a class="chip" target="_blank" rel="noopener" href="'+q.url+'">شرح السؤال ↗</a>':'')+'</div>':''}
+   <button class="chip returnScore">العودة إلى النتيجة النهائية ↑</button>
+   ${q.url?'<a class="chip" target="_blank" rel="noopener" href="'+q.url+'">شرح السؤال ↗</a>':''}
    </article>`;
  }
  const ordered=Object.keys(labels).flatMap(k=>rows.filter(r=>r.status===k));
@@ -287,6 +295,9 @@ function paperResults(id){
   card.focus({preventScroll:true});card.scrollIntoView({block:'start'});
  });
  root.querySelectorAll('.returnScore').forEach(b=>b.onclick=()=>{scrollTo(0,0);root.querySelector('[data-review]').focus({preventScroll:true})});
+ root.querySelectorAll('.modelSteps').forEach(d=>d.addEventListener('toggle',()=>{
+  if(d.open)fitExamMath(d);
+ }));
  $('#retryPaper').onclick=()=>runQuiz(state.title,state.questions);
  math();
 }
@@ -315,8 +326,8 @@ function quiz(state){
  ${q.solutionPic?`<details class="solution"><summary>خطوات الحل من ملف الاختبار</summary><img src="${q.solutionPic}" alt="خطوات الحل"></details>`:''}
  <div class="tools">${q.scan?'':'<button class="chip" id="tryLab">تجربة الفصل</button>'}${q.url?`<a class="chip" target="_blank" rel="noopener" href="${q.url}">شرح السؤال ↗</a>`:''}${!sourceQuiz&&q.page?link(pdf('sabr'+q.chapter,q.page+(q.solution?1:0)),q.solution?'الحل الأصلي':'صفحة المصدر'):''}</div></div>`:''}
  ${deferred?'<button id="reviewBefore" class="chip">مراجعة الإجابات</button>':''}
- <div class="row qnav"><button class="chip" id="prev" ${position?'':'disabled'}>${sourceQuiz?'→ السؤال السابق':'السابق'}</button>${sourceQuiz?'<small class="shortcuts muted">A–D للاختيار · ← → للتنقل · F للتحديد</small>':'<button class="chip" id="end">'}${sourceQuiz?'':`إنهاء (${count}/${questions.length})</button>`}<button class="pill primary" id="next">${position+1===questions.length?deferred?finishLabel:'النتيجة':sourceQuiz?'السؤال التالي ←':'التالي ←'}</button></div>
- </div>${sourceQuiz?`<div class="tools"><button id="end" class="chip">${deferred?finishLabel:'إنهاء'} (${count}/${questions.length})</button>${!deferred&&answered&&q.scan&&!graded&&q.pic?`<details class="context"><summary class="chip">صورة السؤال قبل التنظيف</summary><img src="${q.scan}" alt="صورة المصدر للمراجعة"></details>`:""}${!deferred&&count===questions.length&&q.scan?`<a class="chip" target="_blank" rel="noopener" href="${q.source}#page=${q.page}">المصدر · ص ${q.page} ↗</a>`:''}${q.context?.length?`<details class="context"><summary class="chip">معطيات الأسئلة السابقة</summary>${[...q.context].reverse().map((src,i)=>paperCard(questionView(questions[position-i-1]),position-i-1)).join("")}</details>`:""}${!deferred&&answered&&q.original?`<a class="chip" href="${q.original}" target="_blank" rel="noopener">صورة السؤال الأصلية ↗</a>`:''}</div>`:''}${renderScratchpadHtml(q.id)}<div class="tools group" dir="ltr">${questions.map((v,i)=>`<button class="counter ${i===position?'current ':''}${flags[i]?'flagged ':''}${answers[i]==null?'':deferred||!Number.isInteger(correct(questionView(v)))?'selected':mark(questionView(v),answers[i])?'right':'wrong'}" data-go="${i}">${i+1}</button>`).join('')}</div></section>`;
+ <div class="row qnav"><button class="chip" id="prev" ${position?'':'disabled'}>${sourceQuiz?'→ السؤال السابق':'السابق'}</button><button class="chip" id="end">${deferred?'إنهاء الاختبار':'إنهاء ('+count+'/'+questions.length+')'}</button><button class="pill primary" id="next">${position+1===questions.length?deferred?'مراجعة الإجابات':'النتيجة':sourceQuiz?'السؤال التالي ←':'التالي ←'}</button></div>
+ </div>${sourceQuiz?`<div class="tools">${!deferred&&answered&&q.scan&&!graded&&q.pic?`<details class="context"><summary class="chip">صورة السؤال قبل التنظيف</summary><img src="${q.scan}" alt="صورة المصدر للمراجعة"></details>`:""}${q.context?.length?`<details class="context"><summary class="chip">معطيات الأسئلة السابقة</summary>${[...q.context].reverse().map((src,i)=>paperCard(questionView(questions[position-i-1]),position-i-1)).join("")}</details>`:""}${!deferred&&answered&&q.original?`<a class="chip" href="${q.original}" target="_blank" rel="noopener">صورة السؤال الأصلية ↗</a>`:''}</div>`:''}${renderScratchpadHtml(q.id)}<div class="tools group" dir="ltr">${questions.map((v,i)=>`<button class="counter ${i===position?'current ':''}${flags[i]?'flagged ':''}${answers[i]==null?'':deferred||!Number.isInteger(correct(questionView(v)))?'selected':mark(questionView(v),answers[i])?'right':'wrong'}" data-go="${i}">${i+1}</button>`).join('')}</div></section>`;
  bindScratchpad(q.id);
  math();
  if(!deferred&&answered&&q.solutionSteps){fitTutor();document.fonts.ready.then(fitTutor)}
@@ -354,8 +365,12 @@ function quiz(state){
  });
  $('#exit').onclick=()=>{stopPracticeClock();persist();location.hash='history'};
  $('#prev').onclick=()=>go(position-1);
- $('#next').onclick=()=>position===questions.length-1?finish():go(position+1);
+ $('#next').onclick=()=>position===questions.length-1?(deferred?$('#reviewBefore').click():finish()):go(position+1);
  $('#end').onclick=finish;
+ if(deferred&&position===questions.length-1){
+  $('#reviewBefore').style.display='none';
+  $('#end').setAttribute('aria-label',finishLabel);
+ }
  if(deferred)$('#reviewBefore').onclick=()=>{
   persist();
   root.innerHTML=`<section class="quiz panel"><h2>مراجعة الإجابات</h2><p>${count} من ${questions.length} · يمكنك تعديل اختيارك قبل التسليم</p>
