@@ -122,7 +122,7 @@ document.addEventListener('click',event=>{
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||!$('.sourceQuiz #next')||$('dialog[open]')||!$('#calcModal').classList.contains('hidden')||e.target.closest('input,textarea,select,[contenteditable=true]'))return;
  const k=e.key.toUpperCase();
- const selector=({ARROWLEFT:'#next',ARROWRIGHT:'#prev',F:'#flag'})[k]||(/^[A-D]$/.test(k)?'[data-option="'+letters.indexOf(k)+'"]':'');
+ const selector=({ARROWLEFT:'#next',ARROWRIGHT:'#prev',F:'#flag'})[k]||(/^[A-E]$/.test(k)?'[data-option="'+letters.indexOf(k)+'"]':'');
  if(selector){e.preventDefault();$(selector)?.click()}
 });
 function exams(group='mid1'){
@@ -320,7 +320,7 @@ function quiz(state){
  ${q.scan?'':`<span class="chapter">CH ${q.chapter} ${q.adaptive?(q.category==="conceptual"?"· مفاهيمي":"· حسابي"):""} ${!sourceQuiz&&q.tag?'· '+q.tag:''}</span>`}</div>
  ${q.reason_selected?'<div class="muted">اختيار تنبؤي · '+q.reason_selected+'</div>':''}
  ${sourceQuiz?paperCard(q,position):q.image?`<div class="question">${prev?`<details ${q.id.startsWith('past3-')?'open':''}><summary class="muted">عرض السؤال السابق في المصدر</summary><img class="paper" src="${prev.image}" alt="المعطيات السابقة"></details>`:''}<img class="paper" src="${q.image}" alt="سؤال ${position+1} من ${title}"></div>`:`<div class="question" dir="ltr">${q.text}</div>${q.diagram||''}`}
- <div class="answers" dir="ltr">${(q.options||letters.slice(0,4)).map((opt,i)=>`<button aria-label="${letters[i]}" ${q.options?`aria-describedby="option-${i}"`:''} aria-pressed="${choice===i}" data-option="${i}" class="${!deferred&&answered&&graded?(mark(q,i)?'right':i===choice?'wrong':''):''}"><b>${letters[i]}</b>${q.options?`<span id="option-${i}" dir="auto">${q.solutionSteps?tutorValue(opt):opt}</span>`:""}</button>`).join('')}</div>
+ <div class="answers" dir="ltr">${(q.options||letters.slice(0,4)).map((opt,i)=>`<button aria-label="${letters[i]}" ${q.options?`aria-describedby="option-${i}"`:''} aria-pressed="${choice===i}" data-option="${i}" ${opt==='غير ظاهر في النسخة الأصلية'?'disabled':''} class="${!deferred&&answered&&graded?(mark(q,i)?'right':i===choice?'wrong':''):''}"><b>${letters[i]}</b>${q.options?`<span id="option-${i}" dir="auto">${q.solutionSteps?tutorValue(opt):opt}</span>`:""}</button>`).join('')}</div>
  ${deferred?`<div class="muted reviewNotice" role="status">${answered?'تم حفظ اختيارك · يمكنك تغييره قبل التسليم':'يظهر التصحيح بعد إنهاء الاختبار'}</div>`:!graded?`<div class="muted">تدريب بدون تصحيح آلي · ${count} من ${questions.length} إجابات محفوظة</div>
  ${answered?`<div class="explain">تم حفظ إجابتك · ${letters[choice]}<p>يمكنك فتح الملف الكامل بعد الإجابة عن جميع الأسئلة.</p></div>`:''}`:answered?`<div class="explain"><strong>${mark(q,choice)?'إجابة صحيحة':'الإجابة الصحيحة '+(accepted[q.id]||[correct(q)]).map(i=>letters[i]).join(' أو ')}</strong>${q.id.startsWith('sim-')&&q.explanation?solutionView(q,choice):`<p>${explanation}</p>`}
  ${q.solutionPic?`<details class="solution"><summary>خطوات الحل من ملف الاختبار</summary><img src="${q.solutionPic}" alt="خطوات الحل"></details>`:''}
@@ -411,9 +411,15 @@ window.runQuiz=(title,questions)=>{
  save('current',{status:'in_progress',title,questions,answers:questions.map(()=>null),position:0,seconds:0});
  location.hash='quiz';
 };
+function reviewedScore(h){
+ if(h.status!=='completed'||!Array.isArray(h.questions)||!Array.isArray(h.answers)||
+    !h.questions.every(q=>q?.scan)||!h.questions.some(q=>/(?:final0_109_2|final2_6_2)\.webp$/.test(q.scan)))return h;
+ const graded=examRows(h).filter(r=>r.status!=='manual');
+ return {...h,total:graded.length,score:graded.filter(r=>r.status==='right').length};
+}
 function records(){
  const drafts=load('drafts',[]).filter(d=>d.status!=='completed');
- const active=load('current',null),current=active?.status==='completed'?null:active,errors=Object.values(load('mistakes',{})),history=load('history',[]);
+ const active=load('current',null),current=active?.status==='completed'?null:active,errors=Object.values(load('mistakes',{})),history=load('history',[]).map(reviewedScore);
  root.innerHTML=heading('سجلّي')+`<div class="tools">${load('lastPaper',null)?link('#results','مراجعة آخر اختبار'):''}${current?link('#quiz','تابع '+current.title,'pill primary'):''}<button class="chip" id="retry" ${errors.length?'':'disabled'}>بنك الأخطاء · ${errors.length}</button></div>
  ${drafts.length?'<h3 class="group">محاولات معلّقة</h3>':''}
  <div class="tools">${drafts.map((d,i)=>`<button class="chip" data-draft="${i}">${d.title} · ${d.answers.filter(v=>v!==null).length}/${d.questions.length}</button>`).join('')}</div>
