@@ -1174,7 +1174,26 @@ export function mountLab3D(target, initialChapter = 22) {
   selectChapter(currentCh);
 
   let rafId = 0, lastTs = performance.now();
+  let disposed = false;
+  const dispose = () => {
+    if (disposed) return;
+    disposed = true;
+    ++loadSerial;
+    cancelAnimationFrame(rafId);
+    ro.disconnect();
+    clearStage();
+    controls.dispose();
+    envTex.dispose();
+    pmrem.dispose();
+    renderer.dispose();
+    if (activeDispose === dispose) activeDispose = null;
+  };
+
   function animate(ts) {
+    if (disposed || !target.isConnected || !host.isConnected) {
+      dispose();
+      return;
+    }
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
@@ -1184,11 +1203,13 @@ export function mountLab3D(target, initialChapter = 22) {
       const out = sceneHandle(playing ? dt : 0);
       if (out) {
         const mHost = target.querySelector('#l3dMetrics');
-        mHost.innerHTML = out.metrics.map(m => `<div class="lab3d-metric ${m.accent ? 'accent' : ''}"><small>${m.label}</small><strong>${m.val}<span>${m.unit}</span></strong></div>`).join('');
         const al = target.querySelector('#l3dAlert');
+        const clk = target.querySelector('#l3dClock');
+        if (!mHost || !al || !clk) { dispose(); return; }
+        mHost.innerHTML = out.metrics.map(m => `<div class="lab3d-metric ${m.accent ? 'accent' : ''}"><small>${m.label}</small><strong>${m.val}<span>${m.unit}</span></strong></div>`).join('');
         al.textContent = out.alert || '';
         al.classList.toggle('visible', Boolean(out.alert));
-        target.querySelector('#l3dClock').textContent = `t = ${simTime.toFixed(2)} s`;
+        clk.textContent = `t = ${simTime.toFixed(2)} s`;
         if (playing && typeof out.scopeVal === 'number') drawScope(out.scopeVal);
       }
     }
@@ -1196,17 +1217,6 @@ export function mountLab3D(target, initialChapter = 22) {
     renderer.render(scene, camera);
   }
   rafId = requestAnimationFrame(animate);
-
-  const dispose = () => {
-    ++loadSerial;
-    cancelAnimationFrame(rafId);
-    ro.disconnect();
-    clearStage();
-    controls.dispose();
-    envTex.dispose();
-    pmrem.dispose();
-    renderer.dispose();
-  };
   activeDispose = dispose;
   return dispose;
 }
