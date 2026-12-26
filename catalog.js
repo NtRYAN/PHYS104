@@ -213,7 +213,7 @@ window.files=[
   "id": "1VOtSvMrGEgZoS89_S9Sl4-__rWMXl9D7",
   "group": "final",
   "name": "47-1",
-  "file": "pdf/final6.pdf",
+  "file": "https://ntryan.github.io/PHYS104/pdf/final6.pdf",
   "pages": 5
  },
  {
