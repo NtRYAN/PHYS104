@@ -96,8 +96,12 @@ function startPaper(f,p){
 }
 function questionView(item){
  if(!item.scan)return item;
- const key=item.scan.split('/').pop().replace('.webp','');
- return {...item,...window.examCards[key]};
+ const key=item.scan.split('/').pop().split('?')[0].replace('.webp','');
+ const card=window.examCards[key];
+ if(card?.derived && card.text && card.options){
+   return {...item,include:false,pic:null,diagram:null,fig:null,...card};
+ }
+ return {...item,...card};
 }
 function paperCard(q,position){
  const tag=q.tag?.replace(/حل ابو اسامة|محلول/g,'').trim()||('M'+q.id[4]+' - 48 - 1');
@@ -427,7 +431,7 @@ window.runQuiz=(title,questions)=>{
 };
 function reviewedScore(h){
  if(h.status!=='completed'||!Array.isArray(h.questions)||!Array.isArray(h.answers)||
-    !h.questions.every(q=>q?.scan)||!h.questions.some(q=>/(?:final0_109_2|final2_6_2)\.webp$/.test(q.scan)))return h;
+    !h.questions.every(q=>q?.scan)||!h.questions.some(q=>/(?:final0_109_2|final2_6_2|mid11_\d+_\d+|mid16_2_6|final6_4_3)\.webp$/.test(q.scan)))return h;
  const graded=examRows(h).filter(r=>r.status!=='manual');
  return {...h,total:graded.length,score:graded.filter(r=>r.status==='right').length};
 }
