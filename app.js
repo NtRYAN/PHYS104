@@ -66,11 +66,25 @@ function paperRows(file,page){
  // The second crop is the option strip of Q1, now included in the first card.
  return file==='final6'?rows?.filter(([pg,j])=>pg!==1||j!==1):rows;
 }
+function formatExamName(raw){
+ const s=String(raw).trim()
+  .replace(/^481$/,'1448-1')
+  .replace(/^1441-1440-/,'1440/1441-')
+  .replace(/^(\d{2})\s*-\s*(\d{2})\s*S$/i,'14$1/14$2-S')
+  .replace(/^(\d{2})\s*-\s*S$/i,'14$1-S')
+  .replace(/^(\d{2})(?=\s*-)/,'14$1');
+ const m=s.match(/^(\d{4}(?:\/\d{4})?)\s*-\s*([123]|S)(?:\s*(.*))?$/i);
+ if(!m)return s;
+ const terms={'1':'الفصل الأول','2':'الفصل الثاني','3':'الفصل الثالث','S':'الفصل الصيفي'};
+ const note=(m[3]||'').trim();
+ return `${m[1]} هـ · ${terms[m[2].toUpperCase()]||m[2]}${note?' · '+note:''}`;
+}
 function startPaper(f,p){
  const file=stem(f),year=years[f.file]?.find(v=>v.page===p);
- const name=year?.name||f.name.replace(/^481$/,'1448-1');
- const tag=({mid1:'M1',mid2:'M2',final:'F'})[f.group]+' - '+name.replace(/14(\d\d)/g,'$1').replace(/ هـ · الفصل (الأول|الثاني|الثالث)/,(_,n)=>' - '+(['الأول','الثاني','الثالث'].indexOf(n)+1));
- const title=examGroups[f.group]+' · '+(recentPapers[file]?(['final7','mid112'].includes(file)?'1447-2':'1448-1'):name);
+ const rawName=year?.name||f.name.replace(/^481$/,'1448-1');
+ const name=formatExamName(rawName);
+ const tag=({mid1:'M1',mid2:'M2',final:'F'})[f.group]+' - '+rawName.replace(/14(\d\d)/g,'$1').replace(/ هـ · الفصل (الأول|الثاني|الثالث)/,(_,n)=>' - '+(['الأول','الثاني','الثالث'].indexOf(n)+1));
+ const title=examGroups[f.group]+' · '+(recentPapers[file]?formatExamName(['final7','mid112'].includes(file)?'1447-2':'1448-1'):name);
  const rows=paperRows(file,p);
  const items=recentPapers[file]||rows?.map(([page,j],i)=>({
   id:'scan-'+file+'-'+page+'-'+j,tag,page,source:f.file,context:rows.slice(Math.max(0,i-6),i).map(([pg,k])=>'archive/'+file+'_'+pg+'_'+k+'.webp'),scan:'archive/'+file+'_'+page+'_'+j+'.webp'
@@ -130,21 +144,21 @@ function exams(group='mid1'){
  const items=files.filter(f=>f.group===group);
  const collection=items.find(f=>years[f.file]);
  const practice={mid1:window.past1,mid2:window.past2,final:window.past3}[group];
- const recent=items.filter(i=>i!==collection).reverse().map(f=>({item:f,name:f.name.replace(/^481$/,'1448-1').replace(/^(\d{2})(?=-)/,'14$1').replace(/^1441-1440-/,'1440/1441-'),page:1,hint:f.pages+' صفحات'}));
- const archived=[...years[collection.file]].reverse().map(f=>({...f,item:collection,hint:'ص '+f.page+'–'+f.endPage}));
+ const recent=items.filter(i=>i!==collection).reverse().map(f=>({item:f,rawName:f.name,name:formatExamName(f.name),page:1,hint:f.pages+' صفحات'}));
+ const archived=[...years[collection.file]].reverse().map(f=>({...f,rawName:f.name,name:formatExamName(f.name),item:collection,hint:'ص '+f.page+'–'+f.endPage}));
  root.innerHTML=heading('الاختبارات السابقة')+`<div class="row"><div class="tools">${Object.entries(examGroups).map(([id,title])=>link('#exams/'+id,title,'chip '+(group===id?'active':''))).join('')}</div><input class="field" type="search" placeholder="ابحث بالسنة أو الفصل" aria-label="بحث في الاختبارات"></div><div class="list"></div>`;
  if(practice?.length){
- const year=group==='final'?'1447-2':'1448-1';
+ const year=formatExamName(group==='final'?'1447-2':'1448-1');
  const banner=document.createElement('div');
  banner.className='panel row group';
- banner.innerHTML='<div><h3>'+examGroups[group]+' · <bdi>'+year+'</bdi></h3><p class="muted">'+practice.length+' سؤالًا مع التصحيح والشرح</p></div><button class="pill primary">حلّ النموذج التفاعلي</button>';
+ banner.innerHTML='<div><h3>'+examGroups[group]+' · '+year+'</h3><p class="muted">'+practice.length+' سؤالًا مع التصحيح والشرح</p></div><button class="pill primary">حلّ النموذج التفاعلي</button>';
  banner.querySelector('button').onclick=()=>runQuiz(examGroups[group]+' · '+year,practice);
  $('.list').before(banner);
  }
  function render(){
- const query=$('.field').value.trim().replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n));
- const list=(rows,title)=>{const matches=rows.filter(r=>r.name.replace(/\s/g,'').includes(query.replace(/\s/g,'')));
- return matches.length?`<h2 class="group">${title}</h2><div class="grid">${matches.map(r=>`<article class="panel paperLink"><a href="${examLink(r.item,r.page)}"><div class="row"><span class="chapter">${icon('exam')} ${examGroups[group]}</span>${icon('open')}</div><h3 class="group" dir="auto">${r.name}</h3><span class="muted">${(recentPapers[stem(r.item)]||paperRows(stem(r.item),r.page))?.length} سؤال · ${gradingHint(stem(r.item),r.page)}</span></a></article>`).join('')}</div>`:''};
+ const query=$('.field').value.trim().replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n)).replace(/\s/g,'');
+ const list=(rows,title)=>{const matches=rows.filter(r=>(r.name+' '+(r.rawName||'')).replace(/\s/g,'').includes(query));
+ return matches.length?`<h2 class="group">${title}</h2><div class="grid">${matches.map(r=>`<article class="panel paperLink"><a href="${examLink(r.item,r.page)}"><div class="row"><span class="chapter">${examGroups[group]}</span>${icon('open')}</div><h3 class="group" dir="rtl">${r.name}</h3><span class="muted">${(recentPapers[stem(r.item)]||paperRows(stem(r.item),r.page))?.length} سؤال · ${gradingHint(stem(r.item),r.page)}</span></a></article>`).join('')}</div>`:''};
  $('.list').innerHTML=list(recent,'ملفات الربيدة')+list(archived,'أرشيف التجميعات')||'ما لقينا اختبارًا بهذه السنة.';
  }
  $('.field').oninput=render;render();
