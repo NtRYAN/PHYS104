@@ -1,0 +1,37 @@
+[
+  {
+    "command": "comp.new",
+    "params": {
+      "name": "PHYS104 CH31 | Inductance & Back-EMF",
+      "width": 1600,
+      "height": 900,
+      "frameRate": 30,
+      "duration": 4.0,
+      "background": "#090910",
+      "open": true
+    }
+  },
+  {
+    "command": "layer.newSolid",
+    "params": {
+      "name": "ObsidianStudio",
+      "width": 1600,
+      "height": 900,
+      "color": "#090910"
+    }
+  },
+  {
+    "command": "comp.addMarker",
+    "params": {
+      "time": 1.8,
+      "comment": "switch_open | 1.8000 s"
+    }
+  },
+  {
+    "command": "comp.addMarker",
+    "params": {
+      "time": 1.8,
+      "comment": "arc_flash | 1.8000 s"
+    }
+  }
+]

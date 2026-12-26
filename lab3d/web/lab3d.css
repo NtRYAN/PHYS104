@@ -1,0 +1,387 @@
+/* PHYS 104 Studio 3D Interactive Lab (Chapters 22–32) — Photorealistic Hardware & Editorial KaTeX UI */
+.lab3d-shell{
+ display:grid;
+ gap:14px;
+ direction:rtl;
+}
+.lab3d-header{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+.lab3d-header h1{margin:0;font-size:clamp(24px,2.7vw,34px);letter-spacing:-0.01em}
+
+.lab3d-tabs{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ padding:2px 2px 8px;
+ scrollbar-width:thin;
+}
+.lab3d-tab{
+ flex:none;
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ padding:8px 14px;
+ border-radius:999px;
+ font-size:13.5px;
+ font-weight:600;
+ color:var(--muted);
+ background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(157,141,241,.055)),rgba(17,16,25,.76);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+ transition:transform .22s ease,background-color .22s,color .22s,box-shadow .22s;
+}
+.lab3d-tab b{
+ font:700 11.5px ui-monospace,SFMono-Regular,Consolas,monospace;
+ color:#b5a8ff;
+ opacity:.92;
+}
+.lab3d-tab:hover{color:#fff;transform:translateY(-2px)}
+.lab3d-tab[aria-selected="true"]{
+ background:var(--acid);
+ color:#111108;
+ box-shadow:0 6px 22px rgba(242,255,0,.22);
+}
+.lab3d-tab[aria-selected="true"] b{color:#111108}
+
+.lab3d-grid{
+ display:grid;
+ grid-template-columns:minmax(0,1.58fr) minmax(320px,0.88fr);
+ gap:16px;
+ align-items:stretch;
+}
+
+/* Photorealistic Studio Viewport Card — matches #circuit obsidian spotlight aesthetic */
+.lab3d-viewport-card{
+ position:relative;
+ border-radius:26px;
+ overflow:hidden;
+ min-height:445px;
+ height:clamp(445px,61vh,555px);
+ background:
+  radial-gradient(ellipse 68% 58% at 50% 48%,rgba(157,141,241,.17),rgba(20,18,34,.55) 56%,rgba(8,8,14,.94) 100%),
+  #090910;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 22px 54px rgba(0,0,0,.46);
+}
+.lab3d-canvas-host{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ cursor:grab;
+ transition:opacity .28s ease;
+}
+.lab3d-canvas-host:active{cursor:grabbing}
+.lab3d-render-img{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ padding:22px 18px 66px;
+ object-fit:contain;
+ background:transparent;
+ filter:drop-shadow(0 24px 36px rgba(0,0,0,.55));
+ display:none;
+}
+.lab3d-viewport-card.show-render .lab3d-render-img{display:block}
+.lab3d-viewport-card.show-render .lab3d-canvas-host{opacity:0;pointer-events:none}
+
+.lab3d-loading{
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ font-size:13.5px;
+ font-weight:600;
+ color:#d7d2ff;
+ background:rgba(9,9,16,.48);
+ backdrop-filter:blur(6px);
+ z-index:5;
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .22s ease;
+}
+.lab3d-loading.visible{opacity:1}
+
+/* Minimal, Unobtrusive Studio Top Bar */
+.lab3d-hud-top{
+ position:absolute;
+ top:14px;
+ left:14px;
+ right:14px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ pointer-events:none;
+ z-index:4;
+}
+.lab3d-badge{
+ pointer-events:auto;
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ padding:7px 14px;
+ border-radius:999px;
+ background:rgba(12,11,20,.72);
+ backdrop-filter:blur(14px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+ font-size:13px;
+ font-weight:600;
+ color:#f2f0ff;
+}
+.lab3d-badge .ch-num{
+ font:700 11.5px ui-monospace,SFMono-Regular,Consolas,monospace;
+ color:var(--acid);
+ direction:ltr;
+ padding:2px 7px;
+ border-radius:999px;
+ background:rgba(242,255,0,.12);
+}
+.lab3d-view-switch{
+ pointer-events:auto;
+ display:inline-flex;
+ gap:4px;
+ padding:4px;
+ border-radius:999px;
+ background:rgba(12,11,20,.74);
+ backdrop-filter:blur(14px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+}
+.lab3d-view-switch button{
+ padding:5px 12px;
+ border-radius:999px;
+ font-size:12px;
+ font-weight:600;
+ color:#c9c6da;
+ transition:background-color .2s,color .2s;
+}
+.lab3d-view-switch button[aria-pressed="true"]{
+ background:#fff;
+ color:#0b0a12;
+}
+
+/* Clean Arabic Telemetry Footer inside Viewport */
+.lab3d-hud-bottom{
+ position:absolute;
+ bottom:14px;
+ left:14px;
+ right:14px;
+ display:flex;
+ align-items:flex-end;
+ justify-content:space-between;
+ gap:10px;
+ pointer-events:none;
+ z-index:4;
+}
+.lab3d-metrics{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ pointer-events:auto;
+}
+.lab3d-metric{
+ min-width:112px;
+ padding:8px 13px;
+ border-radius:15px;
+ background:rgba(11,10,19,.80);
+ backdrop-filter:blur(14px);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+ text-align:right;
+}
+.lab3d-metric small{
+ display:block;
+ font-size:11.5px;
+ font-weight:600;
+ color:#beb7e8;
+ margin-bottom:2px;
+}
+.lab3d-metric strong{
+ display:flex;
+ align-items:baseline;
+ justify-content:flex-end;
+ gap:5px;
+ direction:ltr;
+ font:700 17px ui-monospace,SFMono-Regular,Consolas,monospace;
+ font-variant-numeric:tabular-nums;
+ color:#fff;
+}
+.lab3d-metric strong span{
+ font-size:11.5px;
+ font-weight:600;
+ color:#b5a8ff;
+}
+.lab3d-metric.accent strong{color:var(--acid)}
+.lab3d-alert{
+ padding:7px 13px;
+ border-radius:999px;
+ background:rgba(242,255,0,.16);
+ border:1px solid rgba(242,255,0,.55);
+ color:var(--acid);
+ font-size:12.5px;
+ font-weight:700;
+ backdrop-filter:blur(10px);
+ display:none;
+}
+.lab3d-alert.visible{display:inline-flex;align-items:center;gap:6px}
+
+/* Editorial Side Control & KaTeX Law Panel */
+.lab3d-panel{
+ border-radius:26px;
+ padding:16px 18px;
+ background:linear-gradient(155deg,rgba(21,20,32,.88),rgba(12,12,20,.84));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 18px 42px rgba(0,0,0,.38);
+ display:flex;
+ flex-direction:column;
+ gap:11px;
+ color:#f4f4f8;
+}
+.lab3d-panel-head{
+ display:flex;
+ align-items:baseline;
+ justify-content:space-between;
+ gap:8px;
+}
+.lab3d-panel h2{margin:0;font-size:19.5px;line-height:1.25}
+.lab3d-en-sub{
+ font-size:11.5px;
+ font-weight:600;
+ color:#a79fd8;
+ direction:ltr;
+}
+
+/* Luxury KaTeX Display Equation Card */
+.lab3d-formula-card{
+ direction:ltr;
+ text-align:center;
+ padding:10px 14px;
+ border-radius:16px;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(157,141,241,.16),transparent 74%),
+  rgba(8,8,15,.72);
+ box-shadow:inset 0 0 0 1px rgba(181,168,255,.22),inset 0 1px 0 rgba(255,255,255,.10);
+ color:#f7f6ff;
+ overflow-x:auto;
+}
+.lab3d-formula-card .katex-display{margin:0}
+.lab3d-formula-card .katex{font-size:1.12em;color:#f7f5ff}
+.lab3d-formula-card .katex .mord.mathnormal,
+.lab3d-formula-card .katex .accent-body{color:#fff}
+
+.lab3d-desc{margin:0;font-size:13px;line-height:1.65;color:#c5c2d6}
+
+.lab3d-controls{
+ display:grid;
+ gap:9px;
+}
+.lab3d-slider-row{
+ display:grid;
+ gap:4px;
+}
+.lab3d-slider-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:13px;
+ color:#dfddf0;
+}
+.lab3d-slider-head output{
+ font:700 12.5px ui-monospace,SFMono-Regular,Consolas,monospace;
+ font-variant-numeric:tabular-nums;
+ color:var(--acid);
+ direction:ltr;
+}
+.lab3d-slider-row input[type="range"]{
+ width:100%;
+ accent-color:#b5a8ff;
+ cursor:pointer;
+}
+.lab3d-select-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ font-size:12.5px;
+ color:#dfddf0;
+}
+.lab3d-select-row select{
+ background:#171625;
+ color:#fff;
+ border-radius:10px;
+ padding:5px 9px;
+ font-size:12px;
+ border:1px solid rgba(181,168,255,.26);
+}
+
+.lab3d-actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+}
+.lab3d-btn{
+ padding:8px 14px;
+ border-radius:999px;
+ font-size:12.5px;
+ font-weight:700;
+ background:rgba(255,255,255,.08);
+ color:#fff;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+ transition:transform .2s,background-color .2s;
+}
+.lab3d-btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
+.lab3d-btn.primary{background:var(--acid);color:#111108}
+.lab3d-btn.primary:hover{background:#f8ff62}
+.lab3d-btn.danger{background:rgba(255,95,109,.22);color:#ff9ba3;border:1px solid rgba(255,95,109,.48)}
+
+.lab3d-scope-box{
+ border-radius:16px;
+ padding:9px 12px;
+ background:rgba(8,8,14,.86);
+ box-shadow:inset 0 0 0 1px rgba(181,168,255,.14);
+}
+.lab3d-scope-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:11.5px;
+ font-weight:600;
+ color:#b0a9d0;
+ margin-bottom:5px;
+}
+.lab3d-scope-head .clock{
+ font:600 11px ui-monospace,SFMono-Regular,Consolas,monospace;
+ direction:ltr;
+ color:#d8d2ff;
+}
+.lab3d-scope-canvas{
+ width:100%;
+ height:62px;
+ display:block;
+}
+
+.lab3d-rlc-link{
+ display:inline-flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:10px 16px;
+ border-radius:999px;
+ background:linear-gradient(125deg,rgba(157,141,241,.16),rgba(242,255,0,.07));
+ box-shadow:inset 0 0 0 1px rgba(181,168,255,.26);
+ font-size:13px;
+ font-weight:600;
+ color:#fff;
+ transition:transform .2s,box-shadow .2s;
+}
+.lab3d-rlc-link:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(242,255,0,.45)}
+.lab3d-rlc-link span{color:var(--acid)}
+
+@media(max-width:960px){
+ .lab3d-grid{grid-template-columns:1fr}
+ .lab3d-viewport-card{height:400px;min-height:370px}
+}

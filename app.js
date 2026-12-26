@@ -96,12 +96,8 @@ function startPaper(f,p){
 }
 function questionView(item){
  if(!item.scan)return item;
- const key=item.scan.split('/').pop().split('?')[0].replace('.webp','');
- const card=window.examCards[key];
- if(card?.derived && card.text && card.options){
-   return {...item,include:false,pic:null,diagram:null,fig:null,...card};
- }
- return {...item,...card};
+ const key=item.scan.split('/').pop().replace('.webp','');
+ return {...item,...window.examCards[key]};
 }
 function paperCard(q,position){
  const tag=q.tag?.replace(/حل ابو اسامة|محلول/g,'').trim()||('M'+q.id[4]+' - 48 - 1');
@@ -203,14 +199,15 @@ function laws(){
  $('.field').oninput=e=>root.querySelectorAll('.grid .panel').forEach((el,i)=>el.hidden=!(names[i]+el.textContent).includes(e.target.value.trim()));
 }
 function lab(chapter){
- root.innerHTML=heading('المختبر التفاعلي')+'<a href="#circuit" class="panel rlcEntry"><div><span class="chapter">RLC · CH 32</span><h2>دائرة التقويم والترشيح</h2><p class="muted">جرّب الحمل الزائد وراقب الإشارة والحرارة ←</p></div><img src="rlc/view1.png" alt=""></a><div id="experiment"></div><div id="drift"></div>';
- const target=$('#experiment');
- function showDrift(){
- $('#drift').innerHTML=target.querySelector('select')?.value==='26'?`<section class="panel group"><h3>التيار الاصطلاحي وحركة الإلكترونات</h3><p class="sub">يمثّل الصف العلوي اتجاه التيار الاصطلاحي إلى اليمين. تنجرف الإلكترونات في السلك المعدني بالاتجاه المعاكس.</p><img class="drift" src="drift.webp" alt="الشحنات الموجبة إلى اليمين والإلكترونات إلى اليسار"></section>`:'';
+ const ch=+chapter||22;
+ if(window.mountLab3D){
+  window.mountLab3D(root,ch);
+  return;
  }
- openLab(target,chapter);
- target.addEventListener('change',showDrift);
- showDrift();
+ root.innerHTML='<div class="panel" style="text-align:center;padding:48px">جارٍ تحميل المختبر ثلاثي الأبعاد…</div>';
+ window.addEventListener('lab3d:ready',()=>{
+  if(location.hash.startsWith('#lab'))window.mountLab3D(root,ch);
+ },{once:true});
 }
 const corrections={'sabr-22-61':1,'sabr-24-48':3,'sabr-24-25':0};
 const letters=['A','B','C','D','E'];
@@ -431,7 +428,7 @@ window.runQuiz=(title,questions)=>{
 };
 function reviewedScore(h){
  if(h.status!=='completed'||!Array.isArray(h.questions)||!Array.isArray(h.answers)||
-    !h.questions.every(q=>q?.scan)||!h.questions.some(q=>/(?:final0_109_2|final2_6_2|mid11_\d+_\d+|mid16_2_6|final6_4_3)\.webp$/.test(q.scan)))return h;
+    !h.questions.every(q=>q?.scan)||!h.questions.some(q=>/(?:final0_109_2|final2_6_2)\.webp$/.test(q.scan)))return h;
  const graded=examRows(h).filter(r=>r.status!=='manual');
  return {...h,total:graded.length,score:graded.filter(r=>r.status==='right').length};
 }

@@ -1,0 +1,119 @@
+[
+  {
+    "chapter": 22,
+    "title_en": "Electric Field",
+    "title_ar": "المجال الكهربائي",
+    "formula": "E = k Q / r²",
+    "frames": 120,
+    "fps": 30,
+    "file": "data/ch22.json",
+    "events": {}
+  },
+  {
+    "chapter": 23,
+    "title_en": "Gauss's Law",
+    "title_ar": "قانون غاوس",
+    "formula": "Φ = Q_in / ε₀",
+    "frames": 120,
+    "fps": 30,
+    "file": "data/ch23.json",
+    "events": {}
+  },
+  {
+    "chapter": 24,
+    "title_en": "Electric Potential",
+    "title_ar": "الجهد الكهربائي",
+    "formula": "V = k Σ qᵢ / rᵢ",
+    "frames": 120,
+    "fps": 30,
+    "file": "data/ch24.json",
+    "events": {}
+  },
+  {
+    "chapter": 25,
+    "title_en": "Capacitors & Dielectrics",
+    "title_ar": "المكثفات والعوازل",
+    "formula": "C = κ ε₀ A / d",
+    "frames": 120,
+    "fps": 30,
+    "file": "data/ch25.json",
+    "events": {
+      "breakdown": 2.8
+    }
+  },
+  {
+    "chapter": 26,
+    "title_en": "Current & Resistance",
+    "title_ar": "التيار والمقاومة",
+    "formula": "I = n|q|Av_d · P = I²R",
+    "frames": 120,
+    "fps": 30,
+    "file": "data/ch26.json",
+    "events": {}
+  },
+  {
+    "chapter": 27,
+    "title_en": "DC Circuits (MNA)",
+    "title_ar": "دوائر التيار المستمر",
+    "formula": "Σ I_in = Σ I_out · Σ ΔV = 0",
+    "frames": 120,
+    "fps": 30,
+    "file": "data/ch27.json",
+    "events": {}
+  },
+  {
+    "chapter": 28,
+    "title_en": "Magnetic Fields (Lorentz)",
+    "title_ar": "المجالات المغناطيسية",
+    "formula": "F = q(v × B) · r = mv⊥/(|q|B)",
+    "frames": 120,
+    "fps": 30,
+    "file": "data/ch28.json",
+    "events": {}
+  },
+  {
+    "chapter": 29,
+    "title_en": "Sources of Magnetic Field",
+    "title_ar": "مصادر المجال المغناطيسي",
+    "formula": "B = μ₀I/(2πr) · B_sol = μ₀nI",
+    "frames": 120,
+    "fps": 30,
+    "file": "data/ch29.json",
+    "events": {}
+  },
+  {
+    "chapter": 30,
+    "title_en": "Faraday's Law",
+    "title_ar": "قانون فاراداي",
+    "formula": "ε = −N dΦ_B / dt",
+    "frames": 120,
+    "fps": 30,
+    "file": "data/ch30.json",
+    "events": {}
+  },
+  {
+    "chapter": 31,
+    "title_en": "Inductance & Back-EMF",
+    "title_ar": "الحث الذاتي وقوس الفصل",
+    "formula": "ε_L = −L dI/dt · U_B = ½LI²",
+    "frames": 120,
+    "fps": 30,
+    "file": "data/ch31.json",
+    "events": {
+      "switch_open": 1.8,
+      "arc_flash": 1.8
+    }
+  },
+  {
+    "chapter": 32,
+    "title_en": "AC & RLC Resonance",
+    "title_ar": "دوائر التيار المتردد والرنين",
+    "formula": "Z = √(R²+(X_L−X_C)²) · f₀ = 1/(2π√LC)",
+    "frames": 120,
+    "fps": 30,
+    "file": "data/ch32.json",
+    "events": {
+      "resonance": 1.6667
+    }
+  }
+]

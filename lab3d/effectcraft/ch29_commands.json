@@ -1,0 +1,23 @@
+[
+  {
+    "command": "comp.new",
+    "params": {
+      "name": "PHYS104 CH29 | Sources of Magnetic Field",
+      "width": 1600,
+      "height": 900,
+      "frameRate": 30,
+      "duration": 4.0,
+      "background": "#090910",
+      "open": true
+    }
+  },
+  {
+    "command": "layer.newSolid",
+    "params": {
+      "name": "ObsidianStudio",
+      "width": 1600,
+      "height": 900,
+      "color": "#090910"
+    }
+  }
+]
