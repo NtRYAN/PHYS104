@@ -370,7 +370,7 @@ window.examExplanation=(q,choice,key,letters)=>{
  const note=choice!=null&&choice!==key?notes[choice]?.trim():null;
  const result=key==null?'':letters[key]+(q.options?.[key]&&q.options[key]!==letters[key]?' · '+q.options[key]:'');
  return step('المطلوب',goal)+step('المعطيات',given)+step('القانون والفكرة',law)+
-        step('التعويض والحل خطوة بخطوة',work||solution)+step('سبب الخطأ في اختيارك',note)+
+        step('التعويض والحل خطوة بخطوة',work||solution)+step(key==null?'مراجعة اختيارك':'سبب الخطأ في اختيارك',note)+
         step('الإجابة الصحيحة',result?'<bdi dir="ltr">'+result+'</bdi>':'');
 };
 
